@@ -9,7 +9,7 @@ menu "InduLogger M2.2 demo switches"
             must show retry x3 -> fault -> link DOWN.
 
     config COPROC_LOOPBACK_DEMO
-        bool "Send a PING every 2 s (GPIO11->GPIO12 loopback self-test)"
+        bool "Send a PING every 2 s (GPIO13->GPIO12 loopback self-test)"
         default n
         help
             For M2.2a hardware self-test only, no STM32 involved.

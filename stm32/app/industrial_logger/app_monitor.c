@@ -30,14 +30,17 @@ void app_monitor_task(void *argument)
           uxTaskGetStackHighWaterMark(loggerTaskHandle);
       UBaseType_t wm_monitor =
           uxTaskGetStackHighWaterMark(monitorTaskHandle);
+      UBaseType_t wm_comm =
+          uxTaskGetStackHighWaterMark(commTaskHandle);
       size_t heap_now = xPortGetFreeHeapSize();
       size_t heap_min = xPortGetMinimumEverFreeHeapSize();
 
-      printf("[mon] up=%us cause=%s wm=%u/%u/%u heap=%u/%u "
+      printf("[mon] up=%us cause=%s wm=%u/%u/%u/%u heap=%u/%u "
              "bme=%u mpu=%u sd=%u qdrop=%u range=%u recov=%u\r\n",
              (unsigned)(xTaskGetTickCount() / configTICK_RATE_HZ),
              reset_cause_name(stats_boot_cause()),
              (unsigned)wm_sensor, (unsigned)wm_logger, (unsigned)wm_monitor,
+             (unsigned)wm_comm,
              (unsigned)heap_now, (unsigned)heap_min,
              (unsigned)stats_get(ERR_BME_TIMEOUT),
              (unsigned)stats_get(ERR_MPU_TIMEOUT),

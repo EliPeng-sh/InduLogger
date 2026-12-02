@@ -45,6 +45,9 @@ static QueueHandle_t s_txq;
 static volatile uint32_t s_time_unix;
 static volatile bool     s_time_valid;
 static uint32_t       s_orr;    /* ring overruns observed by this task */
+static comm_txq_item_t s_item;  /* static: 516 B frame object never on stack
+                                 * (final review, Important #4; single-owner
+                                 * task context, same pattern as s_in) */
 
 void app_comm_task(void *arg)
 {
@@ -106,14 +109,21 @@ void app_comm_task(void *arg)
         }
 
         /* 2. TX queue: the only cp_session_send call site. */
-        comm_txq_item_t item;
-        if (xQueueReceive(s_txq, &item, 0) == pdTRUE) {
+        if (xQueueReceive(s_txq, &s_item, 0) == pdTRUE) {
             size_t out_len = 0;
-            if (cp_session_send(&s_sess, item.cmd, item.pl, item.len,
-                                now, s_txbuf, sizeof(s_txbuf),
-                                &out_len) == CP_OK) {
+            cp_status_t st = cp_session_send(&s_sess, s_item.cmd, s_item.pl,
+                                             s_item.len, now, s_txbuf,
+                                             sizeof(s_txbuf), &out_len);
+            if (st == CP_OK) {
                 HAL_UART_Transmit(&huart1, s_txbuf, (uint16_t)out_len,
                                   COMM_TX_TIMEOUT);
+            } else {
+                /* Never drop silently (final review, Important #1): a frame
+                 * dequeued but refused (CP_ERR_BUSY while another is pending)
+                 * is logged. Requeueing is deliberately NOT done: stop-and-wait
+                 * ordering would replay it after a newer frame anyway. */
+                printf("[comm] tx drop cmd=0x%02X st=%d\r\n",
+                       (unsigned)s_item.cmd, (int)st);
             }
         }
 
@@ -174,7 +184,14 @@ cp_status_t app_comm_send(uint8_t cmd, const uint8_t *payload, size_t len)
     if (len > CP_PAYLOAD_MAX) {
         return CP_ERR_LEN;
     }
-    comm_txq_item_t item = { .cmd = cmd, .len = (uint16_t)len };
+    /* Static scratch, never caller-stack (final review, Important #4): the
+     * queue copies by value, so this is safe for sequential callers. CONTRACT:
+     * callers must serialize (today: CommTask only). M2.3 audit rule: any new
+     * task calling app_comm_send needs either a per-caller buffer or a
+     * critical section around the fill+send. */
+    static comm_txq_item_t item;
+    item.cmd = cmd;
+    item.len = (uint16_t)len;
     if (len > 0 && payload != NULL) {
         memcpy(item.pl, payload, len);
     }

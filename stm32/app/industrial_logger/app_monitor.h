@@ -9,6 +9,7 @@
 extern TaskHandle_t sensorTaskHandle;
 extern TaskHandle_t loggerTaskHandle;
 extern TaskHandle_t monitorTaskHandle;
+extern TaskHandle_t commTaskHandle;
 
 /* Monitor task body (Task 9): 1 Hz alive-mask check feeds the IWDG only when
  * every guarded task has beaten since the previous check; every 5 s it prints

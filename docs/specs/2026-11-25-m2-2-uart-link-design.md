@@ -46,12 +46,12 @@ flowchart LR
         CT --> CON
     end
     subgraph ESP ["ESP32-S3 V1.4 (N16R8)"]
-        LT["link task<br/>UART1 (TX=GPIO11, RX=GPIO12)<br/>cp_session_feed → ACK → echo PING<br/>tick 50 ms → heartbeat/retransmit"]
+        LT["link task<br/>UART1 (TX=GPIO13, RX=GPIO12)<br/>cp_session_feed → ACK → echo PING<br/>tick 50 ms → heartbeat/retransmit"]
         LOG["ESP_LOGI comm → UART0 console (CH343 / COM22)"]
         LT --> LOG
     end
     CT -->|"PA9 TX → GPIO12 RX"| LT
-    LT -->|"GPIO11 TX → PA10 RX"| UL
+    LT -->|"GPIO13 TX → PA10 RX"| UL
 ```
 
 Key structural decisions (approved as design points 1–7, R8):
@@ -79,7 +79,8 @@ Key structural decisions (approved as design points 1–7, R8):
    CommTask stack 1024 words (4 KB).
 6. **`TIME_SET` on STM32** → 4-byte big-endian Unix time stored in a RAM variable + `[comm]`
    log line; RTC landing deferred to M2.3 prep (R7).
-7. **Link uses UART1 on the ESP side (GPIO11 TX / GPIO12 RX); UART0 stays the USB console.**
+7. **Link uses UART1 on the ESP side (GPIO13 TX / GPIO12 RX; TX amended
+   GPIO11→GPIO13 per report ruling J1, 2026-11-27); UART0 stays the USB console.**
    Why: the CH343 bridge is wired to UART0 (GPIO43/44); if the STM32 also hung on UART0, the
    bridge TX and PA9 would drive ESP RX simultaneously whenever `idf.py monitor`/`flash` is
    active — two outputs, one line, corrupted both ways. Separate peripherals also give the
@@ -104,7 +105,8 @@ size_t   uring_drain(uart_ring_t *r, uint16_t wr, uint8_t *dst, size_t max, bool
 ```
 
 `uring_drain(r, wr)` copies `rd → wr` modulo `size`, at most `max` bytes, advances `rd`;
-when the unread span ≥ `size` it resets `rd = wr` and sets `*overrun`. Tests: no-data,
+when the unread span > `size/2` (conservative half-ring threshold, pinned by
+`test_boundary_half`) it resets `rd = wr` and sets `*overrun`. Tests: no-data,
 normal span, wrap split, overrun, max clamp. (New host suite; existing 23 protocol tests
 untouched.)
 
@@ -161,7 +163,7 @@ esp/
 - `sdkconfig.defaults`: `CONFIG_IDF_TARGET="esp32s3"`, `CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y`,
   `CONFIG_SPIRAM=y` + `CONFIG_SPIRAM_MODE_OPI=y` — because N16R8's PSRAM is OPI and a
   default 4 MB flash setting would generate a wrong partition table (handover §2.2 warning).
-- UART1: TX GPIO11, RX GPIO12, 115200 8N1, 1024 B RX driver buffer, `uart_read_bytes` loop.
+- UART1: TX GPIO13, RX GPIO12, 115200 8N1, 1024 B RX driver buffer, `uart_read_bytes` loop.
 - `now_ms = esp_timer_get_time() / 1000`; **no app-level deadline comparisons** — all timing
   lives in `cp_session_*` (wrap-safe by pitfall 20); any new ESP-side timing code must use
   signed-diff comparisons.
@@ -177,7 +179,7 @@ esp/
 | # | Action | Expect | Verifies |
 |---|---|---|---|
 | 1 | ESP board keeps its own USB to PC (COM22) — **never powered from Nucleo 3V3** (WiFi bursts 350–500 mA crash the STM32 rail, 2026-11-20 ruling) | board stays enumerated | supply isolation |
-| 2 | ESP **GPIO11 → Nucleo PA10 (USART1_RX)**, ESP **GPIO12 ← Nucleo PA9 (USART1_TX)**, **GND ↔ GND**; both 3.3 V logic, direct | — | physical link |
+| 2 | ESP **GPIO13 → Nucleo PA10 (USART1_RX)**, ESP **GPIO12 ← Nucleo PA9 (USART1_TX)**, **GND ↔ GND**; both 3.3 V logic, direct | — | physical link |
 | 3 | Confirm Arduino-header TX/RX pins free of other jumpers | — | pin conflict |
 | 4 | Flash separately: STM32 `make flash` (ST-Link), ESP `idf.py -p COM22 flash` | both banners | firmware identity |
 

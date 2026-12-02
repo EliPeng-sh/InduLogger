@@ -16,9 +16,9 @@
 #include "link_task.h"
 
 #define LINK_UART        UART_NUM_1
-/* Hole-11 marginal contact (rounds 4-8: route lives ~1-2 min after each
- * reseat then dies; wire bodies x3, PA10 hole, GPIO11 pad all proven good).
- * Test/adopt: TX moved to GPIO13. */
+/* Link TX on GPIO13: moved during joint debug (rounds 4-8) and KEPT after
+ * the HAL-abort root cause exonerated hole-11 — re-moving the wire back
+ * would add a physical step for zero benefit (report ruling J1, 2026-11-27). */
 #define LINK_UART_TX_GPIO GPIO_NUM_13
 #define LINK_UART_RX_GPIO GPIO_NUM_12
 #define LINK_RX_Q_SIZE   256          /* bytes buffered per pull */
@@ -29,8 +29,10 @@
 
 static const char *TAG = "comm";
 
-/* Static: cp_session_t is 1.1 KB, cp_frame_t 516 B - never on the stack. */
+/* Static: cp_session_t is 1.1 KB, cp_frame_t 516 B - never on the stack
+ * (final-review Important #4: the delivered-frame object is static too). */
 static cp_session_t s_sess;
+static cp_frame_t s_in;
 static uint8_t s_rxbuf[LINK_RX_Q_SIZE];
 static uint8_t s_txbuf[CP_FRAME_MAX];
 static uint8_t s_ack[10];
@@ -73,11 +75,10 @@ static void drain_rx(uint32_t now)
     int n = uart_read_bytes(LINK_UART, s_rxbuf, sizeof(s_rxbuf), 0);
     size_t off = 0;
     while (n > 0 && off < (size_t)n) {
-        cp_frame_t in;
         size_t consumed = 0;
         size_t ack_len = 0;
-        memset(&in, 0, sizeof(in));
-        cp_session_feed(&s_sess, s_rxbuf + off, (size_t)n - off, now, &in,
+        memset(&s_in, 0, sizeof(s_in));
+        cp_session_feed(&s_sess, s_rxbuf + off, (size_t)n - off, now, &s_in,
                         &consumed, s_ack, sizeof(s_ack), &ack_len);
         if (consumed == 0) {
             break; /* parser needs more bytes; wait for next pull */
@@ -90,7 +91,7 @@ static void drain_rx(uint32_t now)
             link_tx(s_ack, ack_len);
 #endif
         }
-        handle_delivered_frame(&in, now);
+        handle_delivered_frame(&s_in, now);
     }
 }
 

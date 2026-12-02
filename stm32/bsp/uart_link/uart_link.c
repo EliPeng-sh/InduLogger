@@ -29,7 +29,7 @@ static volatile uint32_t s_rearm_count;
  * ISR from CNDTR deltas. Gates draining so a frozen write pointer (aborted
  * DMA) or a blind rd=0 can never re-expose stale ring content. */
 static volatile uint32_t s_total_bytes;
-static uint16_t s_last_wr;
+static volatile uint16_t s_last_wr;
 
 /* HAL treats ANY error (FE/NE/ORE) during DMA reception as blocking and
  * aborts the Rx transfer (stm32f4xx_hal_uart.c:2416-2438). A glitch on the
@@ -129,10 +129,24 @@ size_t uart_link_read(uint8_t *dst, size_t max, bool *overrun)
             fresh -= (uint32_t)(total - before);
         }
     }
+    /* Final catch-up drain (final review, Important #2): if max truncated the
+     * event loop, the last popped offset may trail what the DMA actually wrote
+     * — the stranded tail behind it would wait indefinitely for a new event on
+     * an otherwise silent line. Drain once more to the ISR-confirmed latest
+     * offset; events popped out of the queue can never strand bytes this way. */
+    if (total < max && fresh > 0u) {
+        /* No fresh bookkeeping needed here: the counter is settled by the
+         * saturating decrement below; this drain only needs to happen. */
+        total += uring_drain(&s_ring, s_last_wr, dst + total, max - total, &ov);
+    }
     if (total > 0u) {
-        /* ISR only adds; a lost decrement here just defers accounting by
-         * one event — span-based drain still reads the bytes later. */
-        s_total_bytes -= (uint32_t)total;
+        /* Saturating: a torn read-modify-write against the ISR could otherwise
+         * underflow the counter and silently wedge the fresh-gate OPEN forever
+         * (final review, Important #3). A lost increment at worst defers
+         * accounting by one event; it can never invalidate it. */
+        s_total_bytes = (total < s_total_bytes)
+                            ? s_total_bytes - (uint32_t)total
+                            : 0u;
     }
     *overrun = ov;
     return total;
