@@ -16,6 +16,7 @@
 #include "coproc_proto.h"
 #include "wifi_mgr.h"
 #include "link_task.h"
+#include "mqtt_mgr.h"
 
 #define WIFI_MGR_PRIO       4      /* C4: below link_task (5) */
 #define WIFI_MGR_STACK      4096
@@ -178,6 +179,7 @@ static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data)
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         s_state = WIFI_GOT_IP;
         s_backoff_ms = RETRY_BASE_MS; /* success resets the backoff ladder */
+        mqtt_mgr_on_wifi_got_ip();    /* §2.1.3: SNTP + broker connect hook */
         ESP_LOGI(TAG, "GOT_IP ssid=%s", s_cfg.ssid); /* never logs pass (C8) */
     }
 }

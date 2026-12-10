@@ -10,6 +10,7 @@
 
 #include "link_task.h"
 #include "wifi_mgr.h"
+#include "mqtt_mgr.h"
 
 static const char *TAG = "main";
 
@@ -32,6 +33,7 @@ void app_main(void)
 
     link_task_start();
     wifi_mgr_start();
+    mqtt_mgr_start();
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(5000));

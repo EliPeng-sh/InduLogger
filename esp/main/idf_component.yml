@@ -1,0 +1,2 @@
+dependencies:
+  espressif/mqtt: "^1.1.0"  # IDF v6: esp-mqtt moved out of core (migration guide 6.0)

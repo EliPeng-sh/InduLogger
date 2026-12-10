@@ -16,6 +16,7 @@
 #include "coproc_session.h"
 #include "link_task.h"
 #include "wifi_mgr.h"
+#include "mqtt_mgr.h"
 
 #define LINK_UART        UART_NUM_1
 /* Link TX on GPIO13: moved during joint debug (rounds 4-8) and KEPT after
@@ -81,6 +82,9 @@ static void handle_delivered_frame(cp_frame_t *in, uint32_t now)
                in->cmd == CP_CMD_WIFI_CONFIG_GET) {
         /* M2.3 §2.1.2 step 2: dispatch to wifi_mgr (NVS/connect/reply). */
         wifi_mgr_on_frame(in->cmd, in->payload, in->len);
+    } else if (in->cmd == CP_CMD_DATA_REPORT) {
+        /* M2.3 §2.1.3 step 3: CSV row (≤512 B) up to the broker (A6). */
+        mqtt_mgr_publish_row((const char *)in->payload, in->len);
     } else if (in->cmd != 0) {
         ESP_LOGI(TAG, "RX cmd=0x%02X len=%u", (unsigned)in->cmd, (unsigned)in->len);
     }
