@@ -20,7 +20,7 @@ OBJCPY  := arm-none-eabi-objcopy
 CUBEPROG ?= /mnt/c/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe
 
 CPU  := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
-DEFS := -DUSE_HAL_DRIVER -DSTM32F411xE
+DEFS := -DUSE_HAL_DRIVER -DSTM32F411xE -DHAL_RTC_MODULE_ENABLED
 INC  := -I. -ICore/Inc -IFATFS/Target -IFATFS/App \
         -IDrivers/STM32F4xx_HAL_Driver/Inc -IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy \
         -IMiddlewares/Third_Party/FreeRTOS/Source/include \

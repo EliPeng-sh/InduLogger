@@ -27,6 +27,7 @@
 #include "app/industrial_logger/app_logger.h"
 #include "app/industrial_logger/app_monitor.h"
 #include "app/industrial_logger/app_sensors.h"
+#include "bsp/rtc/rtc.h"
 #include "bsp/uart_link/uart_link.h"
 #include "platform/comm/app_comm.h"
 #include "platform/config/config.h"
@@ -134,6 +135,12 @@ int main(void)
   console_init(); /* banner + printf retarget over ST-LINK VCP */
   printf("reset cause: %s\r\n", reset_cause_name(stats_boot_cause()));
   uart_link_init(); /* USART1 IDLE-line DMA receiver (M2.2, Task 5) */
+  if (rtc_init()) { /* M2.3 §2.1.1: LSI + VBAT backup domain */
+    printf("rtc: init ok backup=%d now=%lu\r\n", (int)rtc_backup_valid(),
+           (unsigned long)rtc_get_unix());
+  } else {
+    printf("rtc: init FAILED (TIME_SET will be RAM-only)\r\n");
+  }
   /* USER CODE END 2 */
 
   /* USER CODE BEGIN RTOS_MUTEX */
