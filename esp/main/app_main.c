@@ -9,6 +9,7 @@
 #include "esp_log.h"
 
 #include "link_task.h"
+#include "wifi_mgr.h"
 
 static const char *TAG = "main";
 
@@ -30,6 +31,7 @@ void app_main(void)
     ESP_LOGI(TAG, "psram: %u KB total", (unsigned)(psram / 1024));
 
     link_task_start();
+    wifi_mgr_start();
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(5000));

@@ -6,6 +6,7 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "freertos/queue.h"
 #include "driver/uart.h"
 #include "driver/gpio.h"
 #include "esp_timer.h"
@@ -14,6 +15,7 @@
 #include "coproc_proto.h"
 #include "coproc_session.h"
 #include "link_task.h"
+#include "wifi_mgr.h"
 
 #define LINK_UART        UART_NUM_1
 /* Link TX on GPIO13: moved during joint debug (rounds 4-8) and KEPT after
@@ -26,6 +28,16 @@
 #define LINK_STAT_MS     10000u        /* counter line period */
 #define LINK_DEMO_MS     2000u         /* loopback demo PING period */
 #define LINK_TASK_STACK  4096
+#define LINK_TXQ_DEPTH   8             /* M2.3 D6: app-frame outbound queue */
+#define LINK_TX_TIMEOUT_MS 100
+
+typedef struct {
+    uint8_t  cmd;
+    uint16_t len;
+    uint8_t  pl[CP_PAYLOAD_MAX];
+} link_txq_item_t;
+
+static QueueHandle_t s_txq;          /* created in link_task_start (D6) */
 
 static const char *TAG = "comm";
 
@@ -65,6 +77,10 @@ static void handle_delivered_frame(cp_frame_t *in, uint32_t now)
              * still pending; the auto-ACK already answers the peer. */
             ESP_LOGW(TAG, "echo send refused st=%d", (int)st);
         }
+    } else if (in->cmd == CP_CMD_WIFI_CONFIG_SET ||
+               in->cmd == CP_CMD_WIFI_CONFIG_GET) {
+        /* M2.3 §2.1.2 step 2: dispatch to wifi_mgr (NVS/connect/reply). */
+        wifi_mgr_on_frame(in->cmd, in->payload, in->len);
     } else if (in->cmd != 0) {
         ESP_LOGI(TAG, "RX cmd=0x%02X len=%u", (unsigned)in->cmd, (unsigned)in->len);
     }
@@ -95,6 +111,49 @@ static void drain_rx(uint32_t now)
     }
 }
 
+static void drain_txq(uint32_t now)
+{
+    link_txq_item_t item; /* 524 B on link-task stack: stack is 4096 words, safe */
+    while (xQueueReceive(s_txq, &item, 0) == pdTRUE) {
+        size_t out_len = 0;
+        cp_status_t st = cp_session_send(&s_sess, item.cmd, item.pl, item.len,
+                                         now, s_txbuf, sizeof(s_txbuf),
+                                         &out_len);
+        if (st == CP_OK) {
+            link_tx(s_txbuf, out_len);
+        } else if (st == CP_ERR_BUSY) {
+            /* our own stop-and-wait frame is pending; requeue head-of-line */
+            xQueueSendToFront(s_txq, &item, 0);
+            break; /* one pending at a time; drained again next loop */
+        } else {
+            ESP_LOGW(TAG, "txq drop cmd=0x%02X st=%d", (unsigned)item.cmd,
+                     (int)st);
+        }
+    }
+}
+
+void link_task_send(uint8_t cmd, const uint8_t *pl, size_t len)
+{
+    if (len > CP_PAYLOAD_MAX) {
+        return;
+    }
+    link_txq_item_t item; /* caller-stack fill, queue copies by value */
+    item.cmd = cmd;
+    item.len = (uint16_t)len;
+    if (len > 0 && pl != NULL) {
+        memcpy(item.pl, pl, len);
+    }
+    if (s_txq == NULL || xQueueSend(s_txq, &item, 0) != pdTRUE) {
+        ESP_LOGW(TAG, "txq full, drop cmd=0x%02X len=%u", (unsigned)cmd,
+                 (unsigned)len);
+    }
+}
+
+bool link_task_up(void)
+{
+    return s_sess.link == CP_LINK_UP;
+}
+
 static void link_task_body(void *arg)
 {
     (void)arg;
@@ -115,6 +174,9 @@ static void link_task_body(void *arg)
     uint32_t now = link_now_ms();
     cp_session_init(&s_sess, now);
 
+    s_txq = xQueueCreate(LINK_TXQ_DEPTH, sizeof(link_txq_item_t));
+    configASSERT(s_txq != NULL);
+
     uint32_t next_tick = now + LINK_TICK_MS;
     uint32_t next_stat = now + LINK_STAT_MS;
 #if CONFIG_COPROC_LOOPBACK_DEMO
@@ -130,6 +192,10 @@ static void link_task_body(void *arg)
         now = link_now_ms();
 
         drain_rx(now);
+
+        /* D6: app-frame outbound queue (NET_STATUS / TIME_SET / 0x31 reply).
+         * TXQ first so CP_ERR_BUSY requeues ahead of tick/retransmit output. */
+        drain_txq(now);
 
         /* Wrap-safe deadline compare (AGENTS pitfall 20): signed diff,
          * never 'now >= absolute_deadline' on ms counters. */
