@@ -1,0 +1,6 @@
+I (16250983) comm: tx=1630 acked=1630 retry=0 fault=0 rx=37383 crc=0
+I (16254593) wifimgr: NVS stats used=138 free=618 total=756
+I (16254593) wifimgr: GET: echo cfg ssid=ARKLINK (pass masked)
+I (16260983) comm: tx=1632 acked=1632 retry=0 fault=0 rx=37408 crc=0
+I (16270983) comm: tx=1633 acked=1633 retry=0 fault=0 rx=37431 crc=0
+

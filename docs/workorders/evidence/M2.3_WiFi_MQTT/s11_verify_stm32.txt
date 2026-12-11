@@ -1,0 +1,92 @@
+>> TX: time?
+[comm] tx=23466 acked=23451 retry=48 fault=14 rx=26969 dup=0 crc=0 orr=0 evd=0 rmm=40
+[mon] up=11764s cause=software wm=358/691/362/578 heap=11568/115p
+[comm] RTC unix=1796972994 backup_valid=1
+
+[comm] NET wifi_state=2 rssi=-42 broker_state=1
+
+
+
+
+
+[mon] up=114s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=119s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+[comm] tx=210 acked=201 retry=24 fault=8 rx=232 dup=0 crc=0 orr=0 evd=0 rmm=21
+
+
+
+>> TX: wifi?
+
+[comm] wifi query sent st=0 (echo arrives as CFG ack)
+[comm] CFG ack ssid='ARKLINK' pass=*** broker='broker.emqx.io' port=1883
+
+
+
+
+
+
+
+
+[comm] NET wifi_state=2 rssi=-44 broker_state=1
+
+
+
+
+
+[mon] up=124s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=129s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
