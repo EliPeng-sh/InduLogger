@@ -39,7 +39,7 @@ M2.1 收官状态见 `~/.opencode/plan/2026-11-23-InduLogger_M2.1_done_handover.
 | `scripts/flash.sh`、`scripts/serial_capture.sh` | 烧录（OpenOCD 备份）、串口捕获 |
 | `AGENTS.md`（本文件） | 环境事实、约定、踩坑 |
 
-## 3. 当前进度（截至 2026-11-23）
+## 3. 当前进度（截至 2026-12-10）
 
 | Task | 内容 | 状态 |
 |---|---|---|
@@ -56,8 +56,9 @@ M2.1 收官状态见 `~/.opencode/plan/2026-11-23-InduLogger_M2.1_done_handover.
 | T11 | 里程碑收官：README 状态 + `docs/validation/README.md` 证据索引（9 主张全 ✅）+ toolchain 版本记录 + 干净重建零告警 + tag `m1-skeleton` + 合 main | ✓ 本提交 |
 | M2.1 | 协议库 coproc_proto/coproc_session 主机 TDD（23 测试）+ 构建接线 + 协议规格书 | ✓ `f7434b9..f604662`+终审修复 |
 | M2.2 | UART 链路 + CommTask + ESP32 echo：`esp/` IDF v6.0.3 工程（协议库源码级复用，xtensa 零告警）+ `bsp/uart_link`（IDLE+DMA CIRCULAR 环形收帧，主机 TDD uart_ring）+ `platform/comm` CommTask(prio 2) + 双端板级取证 7 项（#1-#6 ✅，#7 差 LED 目视）；期间挖出并修复 **HAL UART DMA-abort-on-error 永久失聪**（re-arm+节流+fresh-gate，见 §8 坑 24）+ 计划缺陷 console-'p' 判 HAL_OK | ✓ `829ff03..da4cbd8`（报告 docs/reports/m2-2-uart-link.md） |
+| M2.3 | WiFi/MQTT（进行中，工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`）：§2.1.1 bsp/rtc（Hinnant 转换 + LSI + VBAT 魔数门控，主机 TDD 5 例，板证温复位 63s 保持）✓ `ccba082`；§2.1.2 esp wifi_mgr（0x30/0x31 编解码 + NVS + 5s→60s 退避）✓ `c218970`；§2.1.3 esp mqtt_mgr（managed component espressif/mqtt + SNTP + NET_STATUS 10s + DATA_REPORT）✓ `4fa8d41`；§2.1.4 stm32 comm 扩展（bsp/comm_cfg 主机 TDD 13 例 `e8b0c62` + console `wifi` 命令行 + TIME_SET→RTC + D7 临界区 + logger DATA_REPORT 注入，**已实现未 commit**）；SNTP 拒收门 sntp_gate（参照=固件编译时间戳，host 6 例）；板测：断网基线 E2 PASS（0x40 断网也发、0x31 无配置静默、DATA_REPORT 断连丢弃节流）+ 修复 F1-F4；**剩余：S4-S6 真实连接链（阻塞于 WiFi 凭据——我侧无记录，不猜测不扫网络）+ VBAT 物理验证 + §2.2.R/§3 收口** | ⏸ 待凭据联调 |
 
-- 下一步顺序：见 §10（M2.2 UART 链路 + 等板窗口任务池）
+- 下一步顺序：见 §10（M2.3 收口：凭据→S4-S6 联调→VBAT 验证→commit/收口）
 - WSL `/tmp` 目前 100% 满（opencode 的 `oc_readonly.db` 占 4 GB，用户自行处理）→ 编译
   命令加 `TMPDIR=/home/eli_peng/tmp` 前缀即可绕过
 
@@ -135,15 +136,16 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
 
 ## 7. git / 远端 / 网络
 
-- `origin` = `git@github.com:EliPeng-sh/InduLogger.git`（**公开**，作品集主仓）；
-  `gitee` = `git@gitee.com:eli-peng/indu-logger.git`（国内镜像备份；Gitee 不跑
-  `.github/workflows`，CI 以 GitHub 为准）
+- `origin` = `git@github.com:EliPeng-sh/InduLogger.git`（**公开**，作品集主仓，唯一推送目标）；
+  `gitee` = `git@gitee.com:eli-peng/indu-logger.git`（历史镜像备份——**2026-12-11 用户裁定
+  搁置**：Gitee 跑不了 `.github/workflows`，SSH publickey 被拒不再修，push 只走 origin；
+  将来若重启镜像同步，先补登 SSH key 再回填缺失提交）
 - 提交身份：`Eli Peng <xjmps7114@qq.com>`（历史已用 git-filter-repo 洗掉公司邮箱）
 - SSH：`~/.ssh/config` 把 github.com 路由到 `ssh.github.com:443`（直连 22 认证会
   间歇性抖）；推送偶发 GitHub 服务端瞬时错误（`fatal error in commit_refs` /
   `Internal Server Error` / 偶发 publickey）→ **单分支 + 退避重试即可，勿改配置**
-- 每任务收尾流程：commit → `git push origin refs/heads/m2-coproc && git push gitee
-  refs/heads/m2-coproc`（tag/分支同名坑见踩坑 19，一律显式 refspec）→ API 验 CI：
+- 每任务收尾流程：commit → `git push origin refs/heads/m2-coproc`（tag/分支同名坑见踩坑
+  19，一律显式 refspec；gitee 已搁置见上）→ API 验 CI：
   `curl -s https://api.github.com/repos/EliPeng-sh/InduLogger/actions/runs?per_page=1`
 
 ## 8. 踩坑备忘（新坑请追加）
@@ -253,6 +255,34 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
 30. **拔插类硬件排查别在"现象伪装层"连续换件**：M2.2 换线 3 根、换引脚、重插全试——全是 HAL
     失聪bug的替罪羊。纪律：每轮实验前先问"哪个**可证伪的最小假设**能解释全部观测"，用
     **自短接**（Nucleo TX↔RX 孔跳线）这类不依赖对端的手段先切分"自己人 vs 链路"两半
+31. **CubeMX 裁剪 RTC HAL 文件**：.ioc 未启用 RTC 时连 `stm32f4xx_hal_rtc.c/h` 都不拷进
+    仓库——从本机官方包 `/mnt/c/Users/eli_peng/STM32Cube/Repository/STM32Cube_FW_F4_V1.28.3`
+    补齐（**版本必须与 .ioc FirmwarePackage 一致**，本项目 V1.28.3）；此 HAL 无
+    `RTC_HOURFORMAT12_NONE`，24h 模式 TimeFormat 置 0 即可。RTC 魔数门控（INITS 之外加
+    RTC_BKP_DR0 magic）防 VBAT 垃圾历元；GetTime 后必须跟 GetDate 否则影子寄存器锁死
+32. **idf.ps1 必须经 WSL interop 调用**：`powershell.exe -ExecutionPolicy Bypass -File
+    'D:\InduLogger\scripts\idf.ps1' build|flash`——bash 直接跑 .ps1 语法错
+33. **ESP 烧录与串口捕获同端口互斥**：serial_capture.sh 占住 CH343(COM22) 时 esptool 报
+    COM5 write timeout——**先 flash 后 capture**（与 STM32 侧「先 capture 后 flash」相反）；
+    ESP 端口会漂（实测 COM22→COM5，esptool 自己找）
+34. **IDF v6.0.3 已无内置 esp-mqtt 组件**：必须 managed component `espressif/mqtt ^1.1.0`
+    （idf_component.yml 声明，构建时组件管理器自动拉取）；该版本 `.disable_auto_reconnect`
+    在 `.network` 下不在 `.session` 下（IDF 文档残留旧口径，上游 issue #18426——以
+    managed_components 头文件为准）；`idf.py flash` 只烧 app 分区，bootloader/分区表变更需整镜像
+35. **ESP 捕获工具伪影三连**：① PowerShell SerialPort DTR/RTS 翻转复位法不可靠（ReadLine
+    在 boot 中段静默停摆）；② 捕获文件可能只有 boot 段（窗口过早结束）——中途日志"消失"
+    先怀疑工具再怀疑固件（对照 serial_capture.sh 重抓）；③ **开 CH343 口本身就触发 POWERON
+    复位**——serial_capture.sh 开口即抓到完整 boot，无需手动 RST
+36. **gitee.com SSH publickey 被拒**（key 已 offer 仍拒，GitHub 正常）——2026-12-11 用户裁定
+    **搁置 gitee**（跑不了 CI，不再修 key、不再双仓 push），主仓=GitHub 单仓；诊断结论留档：
+    本机唯一 offer 的 `id_ed25519`（SHA256:pY9Vtnf…）未登记在 gitee 账户，重启镜像时先补登
+37. **STM32 console 注入必须打字机模式**：USART2 无 RX FIFO/DMA，CommTask 每 50ms 只读
+    1 字节——整行 burst 会 ORE 丢字（板测实证）。逐字符 60ms 注入（scripts/console_session.ps1）；
+    且 COM 口独占，读+写+转录必须同一 PowerShell 会话（bash 传数组只绑第一个元素，
+    CLI 用逗号串 `-Lines "wifi?,p"` 绕过）
+38. **TDD 测试向量先算后写**：M2.3 主机 TDD 自错 5 次（935964800≠2000-01-01、
+    broker.emqx.io=14 字符、掩码须传精确长度、2026-12-01=1796083200、2028-02-29=1835438400）
+    ——**凡时间戳/长度向量，先 `date -u`/`python3 -c` 核算再落测试**，错了就是红绿假信号
 
 ## 9. 会话工作法（沿用既有节奏）
 
@@ -270,9 +300,11 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
    因为 `TIME_SET`(0x50) 没有 RTC 落地就只能存 RAM，取证不完整（此项待用户裁定）
 3. **M2.2–M2.5（当前主线 = M2.3，M2.2 已收官 2026-11-27）**：M2.2 UART 链路 + CommTask + ESP32 echo
    —— ✅ 板级收官（§3 M2.2 行；报告 `docs/reports/m2-2-uart-link.md`；验收 #1-#6 ✅，#7 差 LED 目视一句）。
-   下一站 **M2.3 WiFi/MQTT**（mbedTLS 注记 + `TIME_SET`→RTC 接线）→ M2.4 BLE 配网 → M2.5 Node-RED 看板。
-   **前置已裁定（R7，2026-11-25）：「RTC 基础 init」从顺延池里提前到 M2.3 之前做**（TIME_SET 没有 RTC
-   落地只能存 RAM，取证不完整）。M2.2 遗留小尾巴：#7 LED 目视确认 + 最终整支 review（executing-plans 流程）
+   **M2.3 WiFi/MQTT 进行中**（工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`，§3 M2.3 行）：
+   §2.1.1-§2.1.4 代码全部完成、断网基线 E2 板测 PASS；**剩余收口三件**：① WiFi 凭据（我侧无记录，
+   等用户提供）→ console 敲 `wifi <ssid> <pass>` 完成 S4-S6 真实连接链 + 复跑升级 E1 物证；
+   ② VBAT 断电保持物理验证（用户拔插 USB 一次看 backup_valid，S3 跳过不阻塞）；
+   ③ commit（全部未提交等验收）+ gitee SSH 待查 + §2.2.R/§3 收口 → M2.4 BLE 配网 → M2.5 Node-RED 看板
 4. **Modbus RTU（M2.5 后、v1 收官前）**：需提前购买 MAX485 + USB-RS485（约 $10）
 5. **v1 收官（W6 初）**：文档打磨/压测/验证报告/协议规格书/演示视频；MISRA cppcheck addon 已接线（M2.1 收尾：CI 新增一步只对 `stm32/middleware` 跑 `--addon=misra`，本地 0 findings；M1 legacy 目录有 44 条 `misra-config` 假报（FatFs 枚举识别不到），要在 v1 收官前补 addon 的 rule-text/config 才能扩到全仓）；CLI 可选
 6. **协议定案参数（冻结）**：SOF=0xA5 0x5A、CRC16=CCITT-False（check=0x29B1）、停等 500ms×3 重试、HEARTBEAT 5s/15s 离线、帧总长 8+N、TIME_SET 方向=ESP32→STM32（spec §7 已修正）；黄金向量 `A5 5A 00 00 00 02 A4 82`

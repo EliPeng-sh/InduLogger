@@ -1,0 +1,18 @@
+I (10913) comm: tx=0 acked=0 retry=0 fault=0 rx=21 crc=0
+W (11153) wifi:Haven't to connect to a suitable AP now!
+W (17363) mqttmgr: row dropped (offline), total=32
+I (20913) comm: tx=1 acked=1 retry=0 fault=0 rx=44 crc=0
+W (21153) wifi:Haven't to connect to a suitable AP now!
+I (30913) comm: tx=2 acked=2 retry=0 fault=0 rx=67 crc=0
+W (31153) wifi:Haven't to connect to a suitable AP now!
+W (33363) mqttmgr: row dropped (offline), total=64
+I (40913) comm: tx=3 acked=3 retry=0 fault=0 rx=90 crc=0
+W (41153) wifi:Haven't to connect to a suitable AP now!
+I (50913) comm: tx=4 acked=4 retry=0 fault=0 rx=113 crc=0
+W (51153) wifi:Haven't to connect to a suitable AP now!
+I (60913) comm: tx=5 acked=5 retry=0 fault=0 rx=136 crc=0
+W (61153) wifi:Haven't to connect to a suitable AP now!
+W (65353) mqttmgr: row dropped (offline), total=128
+I (70913) comm: tx=6 acked=6 retry=0 fault=0 rx=159 crc=0
+W (71153) wifi:Haven't to connect to a suitable AP now!
+

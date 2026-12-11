@@ -17,8 +17,9 @@ void app_comm_task(void *arg);
  * returns CP_ERR_LEN. Never touches the UART itself. */
 cp_status_t app_comm_send(uint8_t cmd, const uint8_t *payload, size_t len);
 
-/* TIME_SET landing (RAM only until RTC, spec §4.3): unix seconds from
- * the last 4-byte big-endian payload; valid=false until first frame. */
+/* TIME_SET landing (SNTP time, also written to the RTC backup domain by
+ * CommTask, spec §4.3 + M2.3 A3): unix seconds from the last 4-byte
+ * big-endian payload; valid=false until first frame. */
 uint32_t app_comm_time(void);
 bool     app_comm_time_valid(void);
 

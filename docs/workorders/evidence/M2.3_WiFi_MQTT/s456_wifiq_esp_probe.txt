@@ -1,0 +1,14 @@
+I (1680913) comm: tx=168 acked=168 retry=0 fault=0 rx=3867 crc=0
+W (1681153) wifi:Haven't to connect to a suitable AP now!
+I (1681303) wifimgr: NVS stats used=71 free=685 total=756
+I (1690913) comm: tx=169 acked=169 retry=0 fault=0 rx=3891 crc=0
+W (1691153) wifi:Haven't to connect to a suitable AP now!
+I (1700913) comm: tx=170 acked=170 retry=0 fault=0 rx=3914 crc=0
+W (1701153) wifi:Haven't to connect to a suitable AP now!
+I (1710913) comm: tx=171 acked=171 retry=0 fault=0 rx=3937 crc=0
+W (1711153) wifi:Haven't to connect to a suitable AP now!
+I (1720913) comm: tx=172 acked=172 retry=0 fault=0 rx=3960 crc=0
+W (1721153) wifi:Haven't to connect to a suitable AP now!
+I (1730913) comm: tx=173 acked=173 retry=0 fault=0 rx=3983 crc=0
+W (1731153) wifi:Haven't to connect to a suitable AP now!
+

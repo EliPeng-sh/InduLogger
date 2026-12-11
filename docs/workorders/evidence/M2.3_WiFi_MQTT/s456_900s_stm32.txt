@@ -1,0 +1,362 @@
+[mon] up=474s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=4[mon] up=499s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=972 acked=964 retry=24 fault=7 rx=1107 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=504s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=509s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=992 acked=984 retry=24 fault=7 rx=1130 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=514s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=519s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1012 acked=1004 retry=24 fault=7 rx=1153 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=524s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=529s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1032 acked=1024 retry=24 fault=7 rx=1176 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=534s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=539s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1052 acked=1044 retry=24 fault=7 rx=1199 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=544s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=549s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1072 acked=1064 retry=24 fault=7 rx=1222 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=554s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=559s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1092 acked=1084 retry=24 fault=7 rx=1245 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=564s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=569s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1112 acked=1104 retry=24 fault=7 rx=1268 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=574s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=579s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1132 acked=1124 retry=24 fault=7 rx=1291 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=584s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=589s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1152 acked=1144 retry=24 fault=7 rx=1314 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=594s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=599s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1172 acked=1164 retry=24 fault=7 rx=1337 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=604s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=609s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1192 acked=1184 retry=24 fault=7 rx=1360 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=614s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=619s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1212 acked=1204 retry=24 fault=7 rx=1383 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=624s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=629s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1232 acked=1224 retry=24 fault=7 rx=1406 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=634s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=639s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1252 acked=1244 retry=24 fault=7 rx=1429 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=644s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=649s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1272 acked=1264 retry=24 fault=7 rx=1452 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=654s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=659s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1292 acked=1284 retry=24 fault=7 rx=1475 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=664s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=669s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1312 acked=1304 retry=24 fault=7 rx=1498 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=674s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=679s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1332 acked=1324 retry=24 fault=7 rx=1521 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=684s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=689s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1352 acked=1344 retry=24 fault=7 rx=1544 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=694s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=699s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1372 acked=1364 retry=24 fault=7 rx=1567 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=704s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=709s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1392 acked=1384 retry=24 fault=7 rx=1590 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=714s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=719s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1412 acked=1404 retry=24 fault=7 rx=1613 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=724s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=729s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1432 acked=1424 retry=24 fault=7 rx=1636 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=734s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=739s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1452 acked=1444 retry=24 fault=7 rx=1659 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=744s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=749s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1472 acked=1464 retry=24 fault=7 rx=1682 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=754s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=759s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1492 acked=1484 retry=24 fault=7 rx=1705 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=764s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=769s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1512 acked=1504 retry=24 fault=7 rx=1728 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=774s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=779s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1532 acked=1524 retry=24 fault=7 rx=1751 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=784s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=789s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1552 acked=1544 retry=24 fault=7 rx=1774 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=794s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=799s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1572 acked=1564 retry=24 fault=7 rx=1797 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=804s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=809s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1592 acked=1584 retry=24 fault=7 rx=1820 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=814s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=819s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1612 acked=1604 retry=24 fault=7 rx=1843 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=824s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=829s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1632 acked=1624 retry=24 fault=7 rx=1866 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=834s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=839s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1652 acked=1644 retry=24 fault=7 rx=1889 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=844s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=849s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1672 acked=1664 retry=24 fault=7 rx=1912 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=854s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=859s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1692 acked=1684 retry=24 fault=7 rx=1935 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=864s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=869s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1712 acked=1704 retry=24 fault=7 rx=1958 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=874s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=879s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1732 acked=1724 retry=24 fault=7 rx=1981 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=884s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=889s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1752 acked=1744 retry=24 fault=7 rx=2004 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=894s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=899s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1772 acked=1764 retry=24 fault=7 rx=2027 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=904s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=909s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1792 acked=1784 retry=24 fault=7 rx=2050 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=914s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=919s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1812 acked=1804 retry=24 fault=7 rx=2073 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=924s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=929s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1832 acked=1824 retry=24 fault=7 rx=2096 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=934s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=939s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1852 acked=1844 retry=24 fault=7 rx=2119 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=944s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=949s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1872 acked=1864 retry=24 fault=7 rx=2142 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=954s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=959s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1892 acked=1884 retry=24 fault=7 rx=2165 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=964s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=969s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1912 acked=1904 retry=24 fault=7 rx=2188 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=974s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=979s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1932 acked=1924 retry=24 fault=7 rx=2211 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=984s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=989s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1952 acked=1944 retry=24 fault=7 rx=2234 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=994s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=999s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1972 acked=1964 retry=24 fault=7 rx=2257 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1004s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1009s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=1992 acked=1984 retry=24 fault=7 rx=2280 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1014s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1019s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2012 acked=2004 retry=24 fault=7 rx=2303 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1024s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1029s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2032 acked=2024 retry=24 fault=7 rx=2326 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1034s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1039s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2052 acked=2044 retry=24 fault=7 rx=2349 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1044s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1049s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2072 acked=2064 retry=24 fault=7 rx=2372 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1054s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1059s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2092 acked=2084 retry=24 fault=7 rx=2395 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1064s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1069s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2112 acked=2104 retry=24 fault=7 rx=2418 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1074s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1079s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2132 acked=2124 retry=24 fault=7 rx=2441 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1084s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1089s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2152 acked=2144 retry=24 fault=7 rx=2464 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1094s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1099s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2172 acked=2164 retry=24 fault=7 rx=2487 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1104s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1109s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2192 acked=2184 retry=24 fault=7 rx=2510 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1114s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1119s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2212 acked=2204 retry=24 fault=7 rx=2533 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1124s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1129s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2232 acked=2224 retry=24 fault=7 rx=2556 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1134s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1139s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2252 acked=2244 retry=24 fault=7 rx=2579 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1144s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1149s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2272 acked=2264 retry=24 fault=7 rx=2602 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1154s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1159s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2292 acked=2284 retry=24 fault=7 rx=2625 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1164s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1169s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2312 acked=2304 retry=24 fault=7 rx=2648 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1174s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1179s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2332 acked=2324 retry=24 fault=7 rx=2671 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1184s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1189s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2352 acked=2344 retry=24 fault=7 rx=2694 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1194s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1199s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2372 acked=2364 retry=24 fault=7 rx=2717 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1204s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1209s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2392 acked=2384 retry=24 fault=7 rx=2740 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1214s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1219s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2412 acked=2404 retry=24 fault=7 rx=2763 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1224s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1229s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2432 acked=2424 retry=24 fault=7 rx=2786 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1234s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1239s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2452 acked=2444 retry=24 fault=7 rx=2809 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1244s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1249s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2472 acked=2464 retry=24 fault=7 rx=2832 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1254s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1259s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2492 acked=2484 retry=24 fault=7 rx=2855 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1264s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1269s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2512 acked=2504 retry=24 fault=7 rx=2878 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1274s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1279s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2532 acked=2524 retry=24 fault=7 rx=2901 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1284s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1289s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2552 acked=2544 retry=24 fault=7 rx=2924 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1294s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1299s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2572 acked=2564 retry=24 fault=7 rx=2947 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1304s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1309s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2592 acked=2584 retry=24 fault=7 rx=2970 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1314s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1319s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2612 acked=2604 retry=24 fault=7 rx=2993 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1324s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1329s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2632 acked=2624 retry=24 fault=7 rx=3016 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1334s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1339s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2652 acked=2644 retry=24 fault=7 rx=3039 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1344s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1349s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2672 acked=2664 retry=24 fault=7 rx=3062 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1354s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1359s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2692 acked=2684 retry=24 fault=7 rx=3085 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1364s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1369s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2712 acked=2704 retry=24 fault=7 rx=3108 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1374s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1379s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2732 acked=2724 retry=24 fault=7 rx=3131 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1384s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=1389s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=2752 acked=2744 retry=24 fault=7 rx=3154 dup=0 crc=0 orr=0 evd=0 rmm=20
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=1394s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+

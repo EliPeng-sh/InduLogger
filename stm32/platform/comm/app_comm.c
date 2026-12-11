@@ -13,6 +13,8 @@
 
 #include "stm32f4xx_hal.h"
 
+#include "bsp/comm_cfg/comm_cfg.h"
+#include "bsp/rtc/rtc.h"
 #include "bsp/uart_link/uart_link.h"
 #include "middleware/coproc_proto/coproc_proto.h"
 #include "middleware/coproc_proto/coproc_session.h"
@@ -48,6 +50,101 @@ static uint32_t       s_orr;    /* ring overruns observed by this task */
 static comm_txq_item_t s_item;  /* static: 516 B frame object never on stack
                                  * (final review, Important #4; single-owner
                                  * task context, same pattern as s_in) */
+
+/* Console line assembly state: one byte per 50 ms CommTask pass from the
+ * ST-LINK VCP. Worst-case command "wifi <31> <64> [<64> [<5>]]" needs
+ * 5+31+1+64+1+64+1+5 = 172 chars + NUL; 192 leaves margin. A shorter
+ * buffer would silently truncate a max-length password into a garbled
+ * credential sent to the ESP. */
+#define CONSOLE_LINE_MAX 192u
+static char    s_line[CONSOLE_LINE_MAX];
+static uint8_t s_line_len;
+
+/* Dispatch one completed console line (M2.3 §2.1.4 step 2, S4-S6). */
+static void console_dispatch(const char *line)
+{
+    if (strcmp(line, "p") == 0) {
+        (void)app_comm_send(CP_CMD_PING, (const uint8_t *)"abc", 3);
+        return;
+    }
+    if (strcmp(line, "time?") == 0) {
+        /* S11 X1 precision drift probe: RTC unix vs wall clock at t0/t1h/t2h/t4h. */
+        printf("[comm] RTC unix=%lu backup_valid=%d\r\n",
+               (unsigned long)rtc_get_unix(), rtc_backup_valid() ? 1 : 0);
+        return;
+    }
+    if (strcmp(line, "wifi?") == 0) {
+        /* Query ESP for the stored config; echo comes back as 0x30. */
+        cp_status_t st = app_comm_send(CP_CMD_WIFI_CONFIG_GET, NULL, 0);
+        printf("[comm] wifi query sent st=%d (echo arrives as CFG ack)\r\n",
+               (int)st);
+        return;
+    }
+    char ssid[COMMF_SSID_MAX + 1u];
+    char pass[COMMF_PASS_MAX + 1u];
+    char broker[COMMF_BROKER_MAX + 1u];
+    unsigned port = 0u;
+    int got = sscanf(line, "wifi %31s %64s %64s %5u",
+                     ssid, pass, broker, &port);
+    if (got >= 2) {
+        wifi_cfg_t cfg;
+        comm_cfg_fill(&cfg, ssid, pass,
+                      (got >= 3) ? broker : "",
+                      (uint16_t)port);
+        uint8_t buf[COMMF_CFG_MAX];
+        int n = comm_cfg_build(&cfg, buf, sizeof(buf));
+        if (n < 0) {
+            printf("[comm] wifi cfg build refused\r\n");
+            return;
+        }
+        cp_status_t st = app_comm_send(CP_CMD_WIFI_CONFIG_SET, buf, (size_t)n);
+        printf("[comm] wifi cfg sent ssid='%s' pass=*** st=%d\r\n",
+               cfg.ssid, (int)st);
+        return;
+    }
+    printf("commands: p | time? | wifi? | wifi <ssid> <pass> [<broker> [<port>]]\r\n");
+}
+
+/* Non-blocking line reader: builds a line one byte per CommTask pass
+ * (115200 VCP human typing needs no faster drain). Handles CR/LF ends,
+ * backspace/DEL erase, drops NULs. Calls dispatch on line completion.
+ * Idle timeout: a line left unterminated for >2 s (typed "wifi?" without
+ * Enter, or a burst-injected line whose tail was lost to RDR overrun —
+ * board-verified 2026-12-10) is discarded, so the NEXT command starts
+ * clean instead of being silently prefixed by the stale fragment. */
+static void console_line_step(void)
+{
+    static uint32_t last_rx_tick;
+    const uint32_t now = HAL_GetTick();
+    if (s_line_len > 0u && (uint32_t)(now - last_rx_tick) > 2000u) {
+        s_line_len = 0u; /* stale fragment: flush (wrap-safe subtract) */
+    }
+    uint8_t c;
+    if (HAL_UART_Receive(&huart2, &c, 1, 0) != HAL_OK) {
+        return;
+    }
+    last_rx_tick = now;
+    if (c == '\r' || c == '\n') {
+        if (s_line_len > 0u) {
+            s_line[s_line_len] = '\0';
+            console_dispatch(s_line);
+            s_line_len = 0u;
+        }
+        return;
+    }
+    if (c == 0x08u || c == 0x7Fu) {
+        if (s_line_len > 0u) {
+            s_line_len--;
+        }
+        return;
+    }
+    if (c == 0u || c >= 0x80u) {
+        return; /* stray framing bytes, not printable console input */
+    }
+    if (s_line_len < (CONSOLE_LINE_MAX - 1u)) {
+        s_line[s_line_len++] = (char)c;
+    }
+}
 
 void app_comm_task(void *arg)
 {
@@ -102,6 +199,30 @@ void app_comm_task(void *arg)
                 s_time_valid = true;
                 printf("[comm] TIME_SET unix=%lu\r\n",
                        (unsigned long)s_time_unix);
+                /* M2.3 A3: land the SNTP time in the RTC backup domain.
+                 * rtc_set_unix refuses sub-2000 timestamps; RAM copy stays
+                 * authoritative for app_comm_time() either way. */
+                if (rtc_set_unix(s_time_unix)) {
+                    printf("[comm] TIME_SET -> RTC ok (backup_valid=%d)\r\n",
+                           rtc_backup_valid() ? 1 : 0);
+                } else {
+                    printf("[comm] TIME_SET -> RTC refused\r\n");
+                }
+            } else if (s_in.cmd == CP_CMD_WIFI_CONFIG_SET && s_in.len >= 6u) {
+                /* 0x31 echo comes back as a 0x30 frame (spec §1.4). */
+                wifi_cfg_t cfg;
+                if (comm_cfg_parse(s_in.payload, s_in.len, &cfg) > 0) {
+                    printf("[comm] CFG ack ssid='%s' pass=%s broker='%s' port=%u\r\n",
+                           cfg.ssid, cfg.pass, cfg.broker, (unsigned)cfg.port);
+                } else {
+                    printf("[comm] CFG ack malformed len=%u\r\n",
+                           (unsigned)s_in.len);
+                }
+            } else if (s_in.cmd == CP_CMD_NET_STATUS && s_in.len == 4u) {
+                /* 0x40: {wifi_state, rssi_s1, broker_state, rsvd} §1.4. */
+                printf("[comm] NET wifi_state=%u rssi=%d broker_state=%u\r\n",
+                       (unsigned)s_in.payload[0], (int8_t)s_in.payload[1],
+                       (unsigned)s_in.payload[2]);
             } else if (s_in.cmd != 0u) {
                 printf("[comm] RX cmd=0x%02X len=%u\r\n",
                        (unsigned)s_in.cmd, (unsigned)s_in.len);
@@ -138,13 +259,10 @@ void app_comm_task(void *arg)
                               COMM_TX_TIMEOUT);
         }
 
-        /* 4. Console trigger: 'p' on ST-LINK VCP sends one demo PING.
-         * NOTE: HAL_UART_Receive returns HAL_OK on success — the plan's
-         * '== 1' was wrong (1 == HAL_ERROR), caught by board test. */
-        uint8_t c;
-        if (HAL_UART_Receive(&huart2, &c, 1, 0) == HAL_OK && c == 'p') {
-            (void)app_comm_send(CP_CMD_PING, (const uint8_t *)"abc", 3);
-        }
+        /* 4. Console on ST-LINK VCP: line-oriented commands (M2.3 §2.1.4).
+         * HAL_UART_Receive returns HAL_OK on success — a '== 1' comparison
+         * was wrong (1 == HAL_ERROR), caught by board test in M2.2. */
+        console_line_step();
 
         /* 5. Boot PING: counted in RTOS loop iterations (20 × 50 ms), not
          * via HAL_GetTick — immune to any ms-clock fast-forward storm. */
@@ -184,18 +302,23 @@ cp_status_t app_comm_send(uint8_t cmd, const uint8_t *payload, size_t len)
     if (len > CP_PAYLOAD_MAX) {
         return CP_ERR_LEN;
     }
-    /* Static scratch, never caller-stack (final review, Important #4): the
-     * queue copies by value, so this is safe for sequential callers. CONTRACT:
-     * callers must serialize (today: CommTask only). M2.3 audit rule: any new
-     * task calling app_comm_send needs either a per-caller buffer or a
-     * critical section around the fill+send. */
+    /* Static scratch, never caller-stack (final review, Important #4). M2.3
+     * D7/C12: logger task now calls this concurrently with CommTask, so the
+     * fill+enqueue pair is guarded by a critical section (fill then queue
+     * copy must be atomic; no printf/UART inside the section). */
     static comm_txq_item_t item;
+    taskENTER_CRITICAL();
     item.cmd = cmd;
     item.len = (uint16_t)len;
     if (len > 0 && payload != NULL) {
         memcpy(item.pl, payload, len);
     }
-    if (s_txq == NULL || xQueueSend(s_txq, &item, 0) != pdTRUE) {
+    BaseType_t sent = pdFALSE;
+    if (s_txq != NULL) {
+        sent = xQueueSend(s_txq, &item, 0);
+    }
+    taskEXIT_CRITICAL();
+    if (sent != pdTRUE) {
         return CP_ERR_BUF; /* queue full: visible, never silently dropped */
     }
     return CP_OK;

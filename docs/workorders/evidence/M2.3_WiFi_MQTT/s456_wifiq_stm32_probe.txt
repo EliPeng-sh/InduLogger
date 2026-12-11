@@ -1,0 +1,133 @@
+>> TX: wifi?
+[mon] up=1399s cause=software wm=358/691/362/641 heap[mon] up=1634s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+[comm] wifi query sent st=0 (echo arrives as CFG ack)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=1639s cause=software wm=358/691/36
+2/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+[comm] tx=3253 acked=3245 retry=24 fault=7 rx=3730 dup=0 crc=0 orr=0 evd=0 rmm=20
+
+
+
+
+
+
+
+
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+
+
+
+>> TX: time?
+
+[comm] RTC unix=946736168 backup_valid=1
+
+
+
+
+
+
+[mon] up=1644s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=1649s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+[comm] tx=3273 acked=3265 retry=24 fault=7 rx=3753 dup=0 crc=0 orr=0 evd=0 rmm=20
+
+
+
+>> TX: p
+
+[comm] PING echo seq=156 len=3
+
+
+
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=1654s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

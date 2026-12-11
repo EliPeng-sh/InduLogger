@@ -1,0 +1,45 @@
+>> TX: wifi?
+[mon] up=1659s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 rang[comm] NET wifi_state=0 rssi=0 broker_state=0
+
+[comm] wifi query sent st=0 (echo arrives as CFG ack)
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=1764s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[mon] up=1769s cause=software wm=358/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+
+
+
+

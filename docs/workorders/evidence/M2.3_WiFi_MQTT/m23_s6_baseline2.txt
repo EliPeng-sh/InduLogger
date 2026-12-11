@@ -1,0 +1,32 @@
+[mon] up=69s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=142 acked=141 retry=0 fault=0 rx=156 dup=0 crc=0 orr=0 evd=0 rmm=0
+[mon] up=74s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=79s ca
+[mon] up=199s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=370 acked=361 retry=24 fault=8 rx=397 dup=0 crc=0 orr=0 evd=0 rmm=21
+[mon] up=204s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=209s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=390 acked=381 retry=24 fault=8 rx=420 dup=1 crc=0 orr=0 evd=0 rmm=21
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=214s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=219s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=410 acked=401 retry=24 fault=8 rx=443 dup=1 crc=0 orr=0 evd=0 rmm=21
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=224s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=229s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=430 acked=421 retry=24 fault=8 rx=466 dup=1 crc=0 orr=0 evd=0 rmm=21
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=234s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=239s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=450 acked=441 retry=24 fault=8 rx=489 dup=1 crc=0 orr=0 evd=0 rmm=21
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=244s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=249s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=470 acked=461 retry=24 fault=8 rx=512 dup=1 crc=0 orr=0 evd=0 rmm=21
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=254s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[mon] up=259s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+[comm] tx=490 acked=481 retry=24 fault=8 rx=535 dup=1 crc=0 orr=0 evd=0 rmm=21
+[comm] NET wifi_state=0 rssi=0 broker_state=0
+[mon] up=264s cause=software wm=372/691/362/641 heap=11568/11568 bme=0 mpu=0 sd=0 qdrop=0 range=0 recov=0
+

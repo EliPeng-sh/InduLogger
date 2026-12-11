@@ -10,6 +10,7 @@
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "nvs.h"
 #include "nvs_flash.h"
 #include "nvs.h"
 
@@ -83,6 +84,14 @@ static esp_err_t cfg_parse_0x30(const uint8_t *pl, size_t len, wifi_cfg_t *out)
 static size_t cfg_encode(const wifi_cfg_t *c, const char *pass_override,
                          uint8_t *buf, size_t buf_sz)
 {
+    /* Mirror the parse-side X4 discipline: an invalid config must not
+     * produce a frame. Empty ssid/pass = nothing meaningfully stored, so
+     * a 0x31 GET with no stored config sends NO echo (board test
+     * 2026-12-10: unmasked empty-ssid echo was rejected by the STM32
+     * parser as malformed). */
+    if (c->ssid[0] == '\0' || (pass_override == NULL && c->pass[0] == '\0')) {
+        return 0;
+    }
     const char *pass = (pass_override != NULL) ? pass_override : c->pass;
     size_t o = 0;
     const char *fields[3] = { c->ssid, pass, c->broker };
@@ -255,10 +264,25 @@ void wifi_mgr_on_frame(uint8_t cmd, const uint8_t *pl, size_t len)
             wifi_connect_now();
         }
     } else if (cmd == CP_CMD_WIFI_CONFIG_GET) {
+        /* X7 runtime probe (S11 runbook J4): NVS stats on every GET — read
+         * path, never writes. used_entries at t0 must equal t4h. */
+        nvs_stats_t st;
+        if (nvs_get_stats(NULL, &st) == ESP_OK) {
+            ESP_LOGI(TAG, "NVS stats used=%u free=%u total=%u",
+                     (unsigned)st.used_entries, (unsigned)st.free_entries,
+                     (unsigned)st.total_entries);
+        }
         uint8_t rep[CP_PAYLOAD_MAX];
         size_t n = cfg_encode(&s_cfg, "***", rep, sizeof(rep)); /* mask (§1.4) */
         if (n > 0) {
             link_task_send(CP_CMD_WIFI_CONFIG_SET, rep, n);
+            ESP_LOGI(TAG, "GET: echo cfg ssid=%s (pass masked)", s_cfg.ssid);
+        } else {
+            /* F2 companion: silence here once hid the difference between
+             * "no stored cfg" and "frame lost" (board debug 2026-12-11:
+             * driver-flash auto-connect ran on the E1 leftover while wlog
+             * was empty). Never answer a query with pure silence. */
+            ESP_LOGI(TAG, "GET: no stored cfg, nothing to echo (wlog empty)");
         }
     }
 }

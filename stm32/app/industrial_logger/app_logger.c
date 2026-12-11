@@ -1,6 +1,7 @@
 #include "app/industrial_logger/app_logger.h"
 #include "app/industrial_logger/app_sensors.h"
 #include "app/industrial_logger/logger_format.h"
+#include "platform/comm/app_comm.h"
 #include "platform/config/config.h"
 #include "platform/stats/stats.h"
 
@@ -204,6 +205,13 @@ void app_logger_task(void *argument)
             sdcard_close_file(); /* release the lock entry (best effort) */
             (void)f_mount(NULL, USERPath, 0); /* force fresh init; clear_lock
                                                  reclaims any leaked entry */
+          } else {
+            /* M2.3 A6: sensor rows go online too (DATA_REPORT 0x10).
+             * Fire-and-forget: link down or queue full drops the row
+             * (ESP side counts dropped rows while broker is offline).
+             * Sensor rows only — boot/header lines stay local. */
+            (void)app_comm_send(CP_CMD_DATA_REPORT, (const uint8_t *)line,
+                                (size_t)n);
           }
         }
       }

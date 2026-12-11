@@ -20,6 +20,7 @@
 #include "wifi_mgr.h"
 #include "link_task.h"
 #include "mqtt_mgr.h"
+#include "sntp_gate.h"
 
 #define MQTT_MGR_PRIO     4      /* C4: below link_task (5) */
 #define MQTT_MGR_STACK    6144
@@ -76,6 +77,16 @@ static void timeset_send(void)
     time_t t = time(NULL);
     if ((uint32_t)t < EPOCH_MIN_UNIX) {
         return; /* not synced yet; STM32 rtc_set_unix would reject anyway */
+    }
+    /* Sanity gate (user ruling 2026-12-10 ②): refuse implausible syncs.
+     * Reference clock = firmware build timestamp (sntp_gate.h rationale:
+     * no battery RTC on ESP, STM32 clock is circular). Catches the E1
+     * anomaly shape (captive AP answering NTP with a stale clock). */
+    if (!sntp_gate_allow((int64_t)t, sntp_gate_build_epoch(),
+                         SNTP_GATE_RTC_MAX)) {
+        ESP_LOGW(TAG, "TIME_SET rejected by sanity gate: synced=%lld "
+                      "build_epoch=%lld", (long long)t, sntp_gate_build_epoch());
+        return;
     }
     uint8_t pl[4] = {
         (uint8_t)((uint32_t)t >> 24), (uint8_t)((uint32_t)t >> 16),
@@ -191,11 +202,13 @@ static void mqtt_task(void *arg)
 
         if (!wifi_mgr_has_ip()) {
             s_state = MQTT_DISCONNECTED; /* wifi gone: broker side idle (A5) */
-            continue;
-        }
-
-        if (s_state == MQTT_DISCONNECTED && !s_broker_in_flight &&
-            (int64_t)(now_us() - s_next_broker_try_us) >= 0) {
+            /* NOTE: no continue — NET_STATUS below must still fire: A4
+             * reports the NO-WIFI state to the STM32 (that is what the
+             * wifi_state/broker_state payload fields are for). Gating the
+             * whole loop on has_ip hid every offline NET_STATUS (board
+             * test 2026-12-10: ESP tx=1 in 55 s, no 0x40 frames). */
+        } else if (s_state == MQTT_DISCONNECTED && !s_broker_in_flight &&
+                   (int64_t)(now_us() - s_next_broker_try_us) >= 0) {
             if (s_next_broker_try_us != 0) {
                 s_backoff_ms = (s_backoff_ms < RETRY_CAP_MS)
                                    ? s_backoff_ms * 2u : RETRY_CAP_MS;

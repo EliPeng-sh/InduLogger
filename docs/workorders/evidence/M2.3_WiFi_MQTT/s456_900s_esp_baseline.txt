@@ -1,0 +1,183 @@
+I (420913) comm: tx=41 acked=41 retry=0 fault=0 rx=966 crc=0
+W (421153) wifi:Haven't to connect to a suitable AP now!
+I (430913) comm: tx=42 acked=42 retry=0 fault=0 rx=989 crc=0
+W (431153) wifi:Haven't to connect to a suitable AP now!
+I (440913) comm: tx=43 acked=43 retry=0 fault=0 rx=1012 crc=0
+W (441153) wifi:Haven't to connect to a suitable AP now!
+I (450913) comm: tx=44 acked=44 retry=0 fault=0 rx=1035 crc=0
+W (451153) wifi:Haven't to connect to a suitable AP now!
+I (460913) comm: tx=45 acked=45 retry=0 fault=0 rx=1058 crc=0
+W (461153) wifi:Haven't to connect to a suitable AP now!
+I (470913) comm: tx=46 acked=46 retry=0 fault=0 rx=1081 crc=0
+W (471153) wifi:Haven't to connect to a suitable AP now!
+I (480913) comm: tx=47 acked=47 retry=0 fault=0 rx=1104 crc=0
+W (481153) wifi:Haven't to connect to a suitable AP now!
+I (490913) comm: tx=48 acked=48 retry=0 fault=0 rx=1127 crc=0
+W (491153) wifi:Haven't to connect to a suitable AP now!
+I (500913) comm: tx=49 acked=49 retry=0 fault=0 rx=1150 crc=0
+W (501153) wifi:Haven't to connect to a suitable AP now!
+I (510913) comm: tx=50 acked=50 retry=0 fault=0 rx=1173 crc=0
+W (511153) wifi:Haven't to connect to a suitable AP now!
+W (512163) mqttmgr: row dropped (offline), total=1024
+I (520913) comm: tx=51 acked=51 retry=0 fault=0 rx=1196 crc=0
+W (521153) wifi:Haven't to connect to a suitable AP now!
+I (530913) comm: tx=52 acked=52 retry=0 fault=0 rx=1219 crc=0
+W (531153) wifi:Haven't to connect to a suitable AP now!
+I (540913) comm: tx=53 acked=53 retry=0 fault=0 rx=1242 crc=0
+W (541153) wifi:Haven't to connect to a suitable AP now!
+I (550913) comm: tx=54 acked=54 retry=0 fault=0 rx=1265 crc=0
+W (551153) wifi:Haven't to connect to a suitable AP now!
+I (560913) comm: tx=55 acked=55 retry=0 fault=0 rx=1288 crc=0
+W (561153) wifi:Haven't to connect to a suitable AP now!
+I (570913) comm: tx=56 acked=56 retry=0 fault=0 rx=1311 crc=0
+W (571153) wifi:Haven't to connect to a suitable AP now!
+I (580913) comm: tx=57 acked=57 retry=0 fault=0 rx=1334 crc=0
+W (581153) wifi:Haven't to connect to a suitable AP now!
+I (590913) comm: tx=58 acked=58 retry=0 fault=0 rx=1357 crc=0
+W (591153) wifi:Haven't to connect to a suitable AP now!
+I (600913) comm: tx=59 acked=59 retry=0 fault=0 rx=1380 crc=0
+W (601153) wifi:Haven't to connect to a suitable AP now!
+I (610913) comm: tx=60 acked=60 retry=0 fault=0 rx=1403 crc=0
+W (611153) wifi:Haven't to connect to a suitable AP now!
+I (620913) comm: tx=61 acked=61 retry=0 fault=0 rx=1426 crc=0
+W (621153) wifi:Haven't to connect to a suitable AP now!
+I (630913) comm: tx=62 acked=62 retry=0 fault=0 rx=1449 crc=0
+W (631153) wifi:Haven't to connect to a suitable AP now!
+I (640913) comm: tx=63 acked=63 retry=0 fault=0 rx=1472 crc=0
+W (641153) wifi:Haven't to connect to a suitable AP now!
+I (650913) comm: tx=64 acked=64 retry=0 fault=0 rx=1495 crc=0
+W (651153) wifi:Haven't to connect to a suitable AP now!
+I (660913) comm: tx=65 acked=65 retry=0 fault=0 rx=1518 crc=0
+W (661153) wifi:Haven't to connect to a suitable AP now!
+I (670913) comm: tx=66 acked=66 retry=0 fault=0 rx=1541 crc=0
+W (671153) wifi:Haven't to connect to a suitable AP now!
+I (680913) comm: tx=67 acked=67 retry=0 fault=0 rx=1564 crc=0
+W (681153) wifi:Haven't to connect to a suitable AP now!
+I (690913) comm: tx=68 acked=68 retry=0 fault=0 rx=1587 crc=0
+W (691153) wifi:Haven't to connect to a suitable AP now!
+I (700913) comm: tx=69 acked=69 retry=0 fault=0 rx=1610 crc=0
+W (701153) wifi:Haven't to connect to a suitable AP now!
+I (710913) comm: tx=70 acked=70 retry=0 fault=0 rx=1633 crc=0
+W (711153) wifi:Haven't to connect to a suitable AP now!
+I (720913) comm: tx=71 acked=71 retry=0 fault=0 rx=1656 crc=0
+W (721153) wifi:Haven't to connect to a suitable AP now!
+I (730913) comm: tx=72 acked=72 retry=0 fault=0 rx=1679 crc=0
+W (731153) wifi:Haven't to connect to a suitable AP now!
+I (740913) comm: tx=73 acked=73 retry=0 fault=0 rx=1702 crc=0
+W (741153) wifi:Haven't to connect to a suitable AP now!
+I (750913) comm: tx=74 acked=74 retry=0 fault=0 rx=1725 crc=0
+W (751153) wifi:Haven't to connect to a suitable AP now!
+I (760913) comm: tx=75 acked=75 retry=0 fault=0 rx=1748 crc=0
+W (761153) wifi:Haven't to connect to a suitable AP now!
+I (770913) comm: tx=76 acked=76 retry=0 fault=0 rx=1771 crc=0
+W (771153) wifi:Haven't to connect to a suitable AP now!
+I (780913) comm: tx=77 acked=77 retry=0 fault=0 rx=1794 crc=0
+W (781153) wifi:Haven't to connect to a suitable AP now!
+I (790913) comm: tx=78 acked=78 retry=0 fault=0 rx=1817 crc=0
+W (791153) wifi:Haven't to connect to a suitable AP now!
+I (800913) comm: tx=79 acked=79 retry=0 fault=0 rx=1840 crc=0
+W (801153) wifi:Haven't to connect to a suitable AP now!
+I (810913) comm: tx=80 acked=80 retry=0 fault=0 rx=1863 crc=0
+W (811153) wifi:Haven't to connect to a suitable AP now!
+I (820913) comm: tx=81 acked=81 retry=0 fault=0 rx=1886 crc=0
+W (821153) wifi:Haven't to connect to a suitable AP now!
+I (830913) comm: tx=82 acked=82 retry=0 fault=0 rx=1909 crc=0
+W (831153) wifi:Haven't to connect to a suitable AP now!
+I (840913) comm: tx=83 acked=83 retry=0 fault=0 rx=1932 crc=0
+W (841153) wifi:Haven't to connect to a suitable AP now!
+I (850913) comm: tx=84 acked=84 retry=0 fault=0 rx=1955 crc=0
+W (851153) wifi:Haven't to connect to a suitable AP now!
+I (860913) comm: tx=85 acked=85 retry=0 fault=0 rx=1978 crc=0
+W (861153) wifi:Haven't to connect to a suitable AP now!
+I (870913) comm: tx=86 acked=86 retry=0 fault=0 rx=2001 crc=0
+W (871153) wifi:Haven't to connect to a suitable AP now!
+I (880913) comm: tx=87 acked=87 retry=0 fault=0 rx=2024 crc=0
+W (881153) wifi:Haven't to connect to a suitable AP now!
+I (890913) comm: tx=88 acked=88 retry=0 fault=0 rx=2047 crc=0
+W (891153) wifi:Haven't to connect to a suitable AP now!
+I (900913) comm: tx=89 acked=89 retry=0 fault=0 rx=2070 crc=0
+W (901153) wifi:Haven't to connect to a suitable AP now!
+I (910913) comm: tx=90 acked=90 retry=0 fault=0 rx=2093 crc=0
+W (911153) wifi:Haven't to connect to a suitable AP now!
+I (920913) comm: tx=91 acked=91 retry=0 fault=0 rx=2116 crc=0
+W (921153) wifi:Haven't to connect to a suitable AP now!
+I (930913) comm: tx=92 acked=92 retry=0 fault=0 rx=2139 crc=0
+W (931153) wifi:Haven't to connect to a suitable AP now!
+I (940913) comm: tx=93 acked=93 retry=0 fault=0 rx=2162 crc=0
+W (941153) wifi:Haven't to connect to a suitable AP now!
+I (950913) comm: tx=94 acked=94 retry=0 fault=0 rx=2185 crc=0
+W (951153) wifi:Haven't to connect to a suitable AP now!
+I (960913) comm: tx=95 acked=95 retry=0 fault=0 rx=2208 crc=0
+W (961153) wifi:Haven't to connect to a suitable AP now!
+I (970913) comm: tx=96 acked=96 retry=0 fault=0 rx=2231 crc=0
+W (971153) wifi:Haven't to connect to a suitable AP now!
+I (980913) comm: tx=97 acked=97 retry=0 fault=0 rx=2254 crc=0
+W (981153) wifi:Haven't to connect to a suitable AP now!
+I (990913) comm: tx=98 acked=98 retry=0 fault=0 rx=2277 crc=0
+W (991153) wifi:Haven't to connect to a suitable AP now!
+I (1000913) comm: tx=99 acked=99 retry=0 fault=0 rx=2300 crc=0
+W (1001153) wifi:Haven't to connect to a suitable AP now!
+I (1010913) comm: tx=100 acked=100 retry=0 fault=0 rx=2323 crc=0
+W (1011153) wifi:Haven't to connect to a suitable AP now!
+I (1020913) comm: tx=101 acked=101 retry=0 fault=0 rx=2346 crc=0
+W (1021153) wifi:Haven't to connect to a suitable AP now!
+W (1024143) mqttmgr: row dropped (offline), total=2048
+I (1030913) comm: tx=102 acked=102 retry=0 fault=0 rx=2369 crc=0
+W (1031153) wifi:Haven't to connect to a suitable AP now!
+I (1040913) comm: tx=103 acked=103 retry=0 fault=0 rx=2392 crc=0
+W (1041153) wifi:Haven't to connect to a suitable AP now!
+I (1050913) comm: tx=104 acked=104 retry=0 fault=0 rx=2415 crc=0
+W (1051153) wifi:Haven't to connect to a suitable AP now!
+I (1060913) comm: tx=105 acked=105 retry=0 fault=0 rx=2438 crc=0
+W (1061153) wifi:Haven't to connect to a suitable AP now!
+I (1070913) comm: tx=106 acked=106 retry=0 fault=0 rx=2461 crc=0
+W (1071153) wifi:Haven't to connect to a suitable AP now!
+I (1080913) comm: tx=107 acked=107 retry=0 fault=0 rx=2484 crc=0
+W (1081153) wifi:Haven't to connect to a suitable AP now!
+I (1090913) comm: tx=108 acked=108 retry=0 fault=0 rx=2507 crc=0
+W (1091153) wifi:Haven't to connect to a suitable AP now!
+I (1100913) comm: tx=109 acked=109 retry=0 fault=0 rx=2530 crc=0
+W (1101153) wifi:Haven't to connect to a suitable AP now!
+I (1110913) comm: tx=110 acked=110 retry=0 fault=0 rx=2553 crc=0
+W (1111153) wifi:Haven't to connect to a suitable AP now!
+I (1120913) comm: tx=111 acked=111 retry=0 fault=0 rx=2576 crc=0
+W (1121153) wifi:Haven't to connect to a suitable AP now!
+I (1130913) comm: tx=112 acked=112 retry=0 fault=0 rx=2599 crc=0
+W (1131153) wifi:Haven't to connect to a suitable AP now!
+I (1140913) comm: tx=113 acked=113 retry=0 fault=0 rx=2622 crc=0
+W (1141153) wifi:Haven't to connect to a suitable AP now!
+I (1150913) comm: tx=114 acked=114 retry=0 fault=0 rx=2645 crc=0
+W (1151153) wifi:Haven't to connect to a suitable AP now!
+I (1160913) comm: tx=115 acked=115 retry=0 fault=0 rx=2668 crc=0
+W (1161153) wifi:Haven't to connect to a suitable AP now!
+I (1170913) comm: tx=116 acked=116 retry=0 fault=0 rx=2691 crc=0
+W (1171153) wifi:Haven't to connect to a suitable AP now!
+I (1180913) comm: tx=117 acked=117 retry=0 fault=0 rx=2714 crc=0
+W (1181153) wifi:Haven't to connect to a suitable AP now!
+I (1190913) comm: tx=118 acked=118 retry=0 fault=0 rx=2737 crc=0
+W (1191153) wifi:Haven't to connect to a suitable AP now!
+I (1200913) comm: tx=119 acked=119 retry=0 fault=0 rx=2760 crc=0
+W (1201153) wifi:Haven't to connect to a suitable AP now!
+I (1210913) comm: tx=120 acked=120 retry=0 fault=0 rx=2783 crc=0
+W (1211153) wifi:Haven't to connect to a suitable AP now!
+I (1220913) comm: tx=121 acked=121 retry=0 fault=0 rx=2806 crc=0
+W (1221153) wifi:Haven't to connect to a suitable AP now!
+I (1230913) comm: tx=122 acked=122 retry=0 fault=0 rx=2829 crc=0
+W (1231153) wifi:Haven't to connect to a suitable AP now!
+I (1240913) comm: tx=123 acked=123 retry=0 fault=0 rx=2852 crc=0
+W (1241153) wifi:Haven't to connect to a suitable AP now!
+I (1250913) comm: tx=124 acked=124 retry=0 fault=0 rx=2875 crc=0
+W (1251153) wifi:Haven't to connect to a suitable AP now!
+I (1260913) comm: tx=125 acked=125 retry=0 fault=0 rx=2898 crc=0
+W (1261153) wifi:Haven't to connect to a suitable AP now!
+I (1270913) comm: tx=126 acked=126 retry=0 fault=0 rx=2921 crc=0
+W (1271153) wifi:Haven't to connect to a suitable AP now!
+I (1280913) comm: tx=127 acked=127 retry=0 fault=0 rx=2944 crc=0
+W (1281153) wifi:Haven't to connect to a suitable AP now!
+I (1290913) comm: tx=128 acked=128 retry=0 fault=0 rx=2967 crc=0
+W (1291153) wifi:Haven't to connect to a suitable AP now!
+I (1300913) comm: tx=129 acked=129 retry=0 fault=0 rx=2990 crc=0
+W (1301153) wifi:Haven't to connect to a suitable AP now!
+I (1310913) comm: tx=130 acked=130 retry=0 fault=0 rx=3013 crc=0
+W (1311153) wifi:Haven't to connect to a suitable AP now!
+
