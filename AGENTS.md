@@ -56,9 +56,9 @@ M2.1 收官状态见 `~/.opencode/plan/2026-11-23-InduLogger_M2.1_done_handover.
 | T11 | 里程碑收官：README 状态 + `docs/validation/README.md` 证据索引（9 主张全 ✅）+ toolchain 版本记录 + 干净重建零告警 + tag `m1-skeleton` + 合 main | ✓ 本提交 |
 | M2.1 | 协议库 coproc_proto/coproc_session 主机 TDD（23 测试）+ 构建接线 + 协议规格书 | ✓ `f7434b9..f604662`+终审修复 |
 | M2.2 | UART 链路 + CommTask + ESP32 echo：`esp/` IDF v6.0.3 工程（协议库源码级复用，xtensa 零告警）+ `bsp/uart_link`（IDLE+DMA CIRCULAR 环形收帧，主机 TDD uart_ring）+ `platform/comm` CommTask(prio 2) + 双端板级取证 7 项（#1-#6 ✅，#7 差 LED 目视）；期间挖出并修复 **HAL UART DMA-abort-on-error 永久失聪**（re-arm+节流+fresh-gate，见 §8 坑 24）+ 计划缺陷 console-'p' 判 HAL_OK | ✓ `829ff03..da4cbd8`（报告 docs/reports/m2-2-uart-link.md） |
-| M2.3 | WiFi/MQTT（收尾阶段，工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`）：§2.1.1 bsp/rtc（Hinnant 转换 + LSI + VBAT 魔数门控，主机 TDD 5 例，板证温复位 63s 保持）✓ `ccba082`；§2.1.2 esp wifi_mgr（0x30/0x31 编解码 + NVS + 5s→60s 退避）✓ `c218970`；§2.1.3 esp mqtt_mgr（managed component espressif/mqtt + SNTP + NET_STATUS 10s + DATA_REPORT）✓ `4fa8d41`；§2.1.4 stm32 comm 扩展（bsp/comm_cfg 主机 TDD 13 例 `e8b0c62` + console `wifi` 命令行 + TIME_SET→RTC + D7 临界区 + logger DATA_REPORT 注入）✓ `75c768e`（CI 绿）；SNTP 拒收门 sntp_gate（参照=固件编译时间戳，host 6 例）；板测：断网基线 E2 PASS + **真实链路 E3 PASS**（ARKLINK：0x30→WiFi rssi≈-51→GOT_IP→MQTT→SNTP→TIME_SET 落 RTC backup_valid=1，全程 8.7s；E1 的 2026-11-19 异常定性=热点 NTP 环境问题未复现）+ **E4 PASS**（A2 下行 cmd 探针 + F5 status pub id=21705 + A5 broker 断线自愈零复位）；修复 F1-F5 全板证（F5=esp-mqtt publish 不自动 strlen 发空 retained，坑 39）；X7 代码审查 PASS（运行时证据归 S11）；S8 断 WiFi 用户裁定跳过→遗留 L1（无路由器权限/无屏蔽盒，WiFi 半边留 M2.4） | ⏸ 待 S11/VBAT → §2.2.R/§3 收口 |
+| M2.3 | WiFi/MQTT（**✅ 收官 2026-12-11**，工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Complete.md`）：§2.1.1 bsp/rtc（Hinnant 转换 + LSI + VBAT 魔数门控，主机 TDD 5 例）✓ `ccba082`；§2.1.2 esp wifi_mgr（0x30/0x31 编解码 + NVS + 5s→60s 退避）✓ `c218970`；§2.1.3 esp mqtt_mgr（managed component espressif/mqtt + SNTP + NET_STATUS 10s + DATA_REPORT）✓ `4fa8d41`；§2.1.4 stm32 comm 扩展（bsp/comm_cfg 主机 TDD 13 例 + console `wifi`/`time?` 命令行 + TIME_SET→RTC + D7 临界区 + logger DATA_REPORT 注入）✓ `75c768e`；SNTP 拒收门 sntp_gate（参照=固件编译时间戳，host 6 例）；板测：E2 断网基线 + **E3 真实链路**（0x30→GOT_IP→MQTT→SNTP→RTC 全程 8.7s）+ **E4 下行/自愈** + **E5 浸泡 4.5h**（零 iwdg、SNTP 每小时落 RTC、NVS 计数不变、2 次 broker 断线 9-15s 自愈、X1 漂移有界）；修复 F1-F5 全板证；A1-A7 全 PASS（A3/A5 带 * 注→遗留 L1 WiFi 半边/L2 VBAT 待料/L3 unix 戳） | ✓ `6721a9b` 翻转 Complete |
 
-- 下一步顺序：见 §10（M2.3 收口：S11 浸泡 → VBAT → §2.2.R/§3 收口翻转 Complete；S8 已跳过→遗留 L1）
+- 下一步顺序：见 §10（**M2.3 已收官** `6721a9b`；下一站 M2.4 BLE 配网，骨架已建；遗留 L2 VBAT 待料）
 - WSL `/tmp` 目前 100% 满（opencode 的 `oc_readonly.db` 占 4 GB，用户自行处理）→ 编译
   命令加 `TMPDIR=/home/eli_peng/tmp` 前缀即可绕过
 
@@ -309,16 +309,14 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
 2. **等板窗口任务池（零 ESP32 依赖，按序）**：ADC(+DMA) → HardFault 诊断链+栈溢出钩子 → Flash 配置区 EEPROM 仿真 → RTC 基础 init
    —— **2026-11-23 条件触发**：板已到货，按原裁定**整个池顺延至 M2.5 后**；但池里"RTC 基础 init"建议**提前到 M2.3 之前**做，
    因为 `TIME_SET`(0x50) 没有 RTC 落地就只能存 RAM，取证不完整（此项待用户裁定）
-3. **M2.2–M2.5（当前主线 = M2.3 收口）**：M2.2 UART 链路 + CommTask + ESP32 echo
-   —— ✅ 板级收官（§3 M2.2 行；报告 `docs/reports/m2-2-uart-link.md`；验收 #1-#6 ✅，#7 差 LED 目视一句）。
-   **M2.3 WiFi/MQTT 收尾阶段**（工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`，§3 M2.3 行）：
-   §2.1.1-§2.1.4 全部实现并 commit（`ccba082`/`c218970`/`4fa8d41`/`e8b0c62`/`141a028`/`75c768e`，
-   CI 绿）；E3 真实连接链 PASS（ARKLINK：0x30→GOT_IP→MQTT→SNTP→TIME_SET 落 RTC，全程 8.7s）；
-   E4 PASS（A2 下行 cmd 探针 + F5 status pub id=21705 + A5 broker 断线自愈）；修复 F1-F5 全板证。
-   **剩余收口件**：① ~~S8 断 WiFi 自愈~~（**2026-12-11 用户裁定跳过→工单遗留 L1**：无路由器管理权限、无屏蔽盒；A5 broker 半边已板证 E4，WiFi 半边留 M2.4 联调）；② S11 浸泡 ≥4h（runbook 已入库
-   `docs/workorders/evidence/M2.3_WiFi_MQTT/S11_soak_runbook.md`）+ X1 漂移 + X7 NVS 计数；
-   ③ VBAT 断电保持物理验证（用户拔插 USB 看 backup_valid，S3）；④ §2.2.R/§3 收口 → 工单翻转 Complete
-   → M2.4 BLE 配网（骨架已建 `20261211_M2.4_BLE_Provision_NodeRED_Incomplete.md`）→ M2.5 Node-RED 看板
+ 3. **M2.2–M2.5（当前主线 = M2.4）**：M2.2 UART 链路 + CommTask + ESP32 echo
+    —— ✅ 板级收官（§3 M2.2 行；报告 `docs/reports/m2-2-uart-link.md`；验收 #1-#6 ✅，#7 差 LED 目视一句）。
+    **M2.3 WiFi/MQTT ✅ 收官 2026-12-11**（工单翻转 `20261203_M2.3_WiFi_MQTT_Complete.md`，收官 commit `6721a9b`；§3 M2.3 行）：
+    §2.1.1-§2.1.4 全部实现（`ccba082`→`60064af`，CI 绿）；E2/E3/E4/E5 全 PASS（E5=4.5h 浸泡：零 iwdg、
+    SNTP 每小时落 RTC、NVS 计数不变、2 次 broker 断线自愈、X1 漂移有界）；修复 F1-F5 全板证；A1-A7 全 PASS（A3/A5 带 * 注）。
+    **遗留**：L1 WiFi 断链自愈半边→M2.4 联调；L2 VBAT 断电保持待料（CR2032+电池座，料到后 CN7 pin1
+    拔帽接电池，拔插 USB 验 backup_valid）；L3 logger unix 戳列。
+    → 下一站 **M2.4 BLE 配网**（骨架已建 `20261211_M2.4_BLE_Provision_NodeRED_Incomplete.md`）→ M2.5 Node-RED 看板
 4. **Modbus RTU（M2.5 后、v1 收官前）**：需提前购买 MAX485 + USB-RS485（约 $10）
 5. **v1 收官（W6 初）**：文档打磨/压测/验证报告/协议规格书/演示视频；MISRA cppcheck addon 已接线（M2.1 收尾：CI 新增一步只对 `stm32/middleware` 跑 `--addon=misra`，本地 0 findings；M1 legacy 目录有 44 条 `misra-config` 假报（FatFs 枚举识别不到），要在 v1 收官前补 addon 的 rule-text/config 才能扩到全仓）；CLI 可选
 6. **协议定案参数（冻结）**：SOF=0xA5 0x5A、CRC16=CCITT-False（check=0x29B1）、停等 500ms×3 重试、HEARTBEAT 5s/15s 离线、帧总长 8+N、TIME_SET 方向=ESP32→STM32（spec §7 已修正）；黄金向量 `A5 5A 00 00 00 02 A4 82`
