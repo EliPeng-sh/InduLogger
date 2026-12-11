@@ -1,0 +1,12 @@
+I (270914) comm: tx=27 acked=27 retry=0 fault=0 rx=622 crc=0
+I (280914) comm: tx=28 acked=28 retry=0 fault=0 rx=645 crc=0
+I (290914) comm: tx=29 acked=29 retry=0 fault=0 rx=668 crc=0
+I (300924) comm: tx=30 acked=30 retry=0 fault=0 rx=691 crc=0
+I (309344) mqttmgr: MQTT RX indulogger/68EE8F5AEE24/cmd: m23-a2-downlink-probe
+I (310924) comm: tx=31 acked=31 retry=0 fault=0 rx=714 crc=0
+I (320924) comm: tx=32 acked=32 retry=0 fault=0 rx=737 crc=0
+I (330924) comm: tx=33 acked=33 retry=0 fault=0 rx=760 crc=0
+I (340924) comm: tx=34 acked=34 retry=0 fault=0 rx=783 crc=0
+I (350924) comm: tx=35 acked=35 retry=0 fault=0 rx=806 crc=0
+I (352554) mqttmgr: MQTT RX indulogger/68EE8F5AEE24/cmd: m23-a2-downlink-probe-2
+

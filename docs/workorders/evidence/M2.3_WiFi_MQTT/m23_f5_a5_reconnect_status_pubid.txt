@@ -1,0 +1,19 @@
+I (420924) comm: tx=42 acked=42 retry=0 fault=0 rx=967 crc=0
+I (430924) comm: tx=43 acked=43 retry=0 fault=0 rx=990 crc=0
+I (440924) comm: tx=44 acked=44 retry=0 fault=0 rx=1013 crc=0
+I (450924) comm: tx=45 acked=45 retry=0 fault=0 rx=1036 crc=0
+I (460924) comm: tx=46 acked=46 retry=0 fault=0 rx=1060 crc=0
+I (470924) comm: tx=47 acked=47 retry=0 fault=0 rx=1082 crc=0
+I (480924) comm: tx=48 acked=48 retry=0 fault=0 rx=1106 crc=0
+I (490924) comm: tx=49 acked=49 retry=0 fault=0 rx=1129 crc=0
+I (500924) comm: tx=50 acked=50 retry=0 fault=0 rx=1152 crc=0
+I (510924) comm: tx=51 acked=51 retry=0 fault=0 rx=1175 crc=0
+I (520924) comm: tx=52 acked=52 retry=0 fault=0 rx=1198 crc=0
+E (525374) mqtt_client: No PING_RESP, disconnected
+W (525374) mqttmgr: broker DISCONNECTED (retry in 5000 ms)
+W (526474) mqttmgr: row dropped (offline), total=8
+W (530424) mqttmgr: row dropped (offline), total=16
+I (530924) comm: tx=53 acked=53 retry=0 fault=0 rx=1221 crc=0
+I (535374) mqttmgr: broker connect -> broker.emqx.io:1883
+I (536064) mqttmgr: broker CONNECTED, subscribed indulogger/68EE8F5AEE24/cmd, status pub id=21705
+

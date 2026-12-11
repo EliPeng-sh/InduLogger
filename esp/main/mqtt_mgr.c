@@ -162,8 +162,15 @@ static void mqtt_event_cb(void *arg, esp_event_base_t base, int32_t id,
         s_broker_in_flight = false;
         s_backoff_ms = RETRY_BASE_MS; /* success resets the ladder */
         esp_mqtt_client_subscribe(s_client, s_topic_cmd, 1); /* A2 loop */
-        esp_mqtt_client_publish(s_client, s_topic_status, "online", 0, 1, 1);
-        ESP_LOGI(TAG, "broker CONNECTED, subscribed %s", s_topic_cmd);
+        int pub_id = esp_mqtt_client_publish(s_client, s_topic_status,
+                                             "online", (int)strlen("online"),
+                                             1, 1);
+        /* F5: publish does NOT auto-strlen; len=0 sent an empty payload,
+         * and per MQTT 3.1.1 a zero-byte retained publish DELETES the
+         * retained message — subscribers never saw "online". Log the msg_id
+         * so the boot capture is positive evidence (id > 0 = enqueued). */
+        ESP_LOGI(TAG, "broker CONNECTED, subscribed %s, status pub id=%d",
+                 s_topic_cmd, pub_id);
         break;
     case MQTT_EVENT_DISCONNECTED:
         s_state = MQTT_DISCONNECTED;

@@ -56,9 +56,9 @@ M2.1 收官状态见 `~/.opencode/plan/2026-11-23-InduLogger_M2.1_done_handover.
 | T11 | 里程碑收官：README 状态 + `docs/validation/README.md` 证据索引（9 主张全 ✅）+ toolchain 版本记录 + 干净重建零告警 + tag `m1-skeleton` + 合 main | ✓ 本提交 |
 | M2.1 | 协议库 coproc_proto/coproc_session 主机 TDD（23 测试）+ 构建接线 + 协议规格书 | ✓ `f7434b9..f604662`+终审修复 |
 | M2.2 | UART 链路 + CommTask + ESP32 echo：`esp/` IDF v6.0.3 工程（协议库源码级复用，xtensa 零告警）+ `bsp/uart_link`（IDLE+DMA CIRCULAR 环形收帧，主机 TDD uart_ring）+ `platform/comm` CommTask(prio 2) + 双端板级取证 7 项（#1-#6 ✅，#7 差 LED 目视）；期间挖出并修复 **HAL UART DMA-abort-on-error 永久失聪**（re-arm+节流+fresh-gate，见 §8 坑 24）+ 计划缺陷 console-'p' 判 HAL_OK | ✓ `829ff03..da4cbd8`（报告 docs/reports/m2-2-uart-link.md） |
-| M2.3 | WiFi/MQTT（进行中，工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`）：§2.1.1 bsp/rtc（Hinnant 转换 + LSI + VBAT 魔数门控，主机 TDD 5 例，板证温复位 63s 保持）✓ `ccba082`；§2.1.2 esp wifi_mgr（0x30/0x31 编解码 + NVS + 5s→60s 退避）✓ `c218970`；§2.1.3 esp mqtt_mgr（managed component espressif/mqtt + SNTP + NET_STATUS 10s + DATA_REPORT）✓ `4fa8d41`；§2.1.4 stm32 comm 扩展（bsp/comm_cfg 主机 TDD 13 例 `e8b0c62` + console `wifi` 命令行 + TIME_SET→RTC + D7 临界区 + logger DATA_REPORT 注入，**已实现未 commit**）；SNTP 拒收门 sntp_gate（参照=固件编译时间戳，host 6 例）；板测：断网基线 E2 PASS（0x40 断网也发、0x31 无配置静默、DATA_REPORT 断连丢弃节流）+ 修复 F1-F4；**剩余：S4-S6 真实连接链（阻塞于 WiFi 凭据——我侧无记录，不猜测不扫网络）+ VBAT 物理验证 + §2.2.R/§3 收口** | ⏸ 待凭据联调 |
+| M2.3 | WiFi/MQTT（收尾阶段，工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`）：§2.1.1 bsp/rtc（Hinnant 转换 + LSI + VBAT 魔数门控，主机 TDD 5 例，板证温复位 63s 保持）✓ `ccba082`；§2.1.2 esp wifi_mgr（0x30/0x31 编解码 + NVS + 5s→60s 退避）✓ `c218970`；§2.1.3 esp mqtt_mgr（managed component espressif/mqtt + SNTP + NET_STATUS 10s + DATA_REPORT）✓ `4fa8d41`；§2.1.4 stm32 comm 扩展（bsp/comm_cfg 主机 TDD 13 例 `e8b0c62` + console `wifi` 命令行 + TIME_SET→RTC + D7 临界区 + logger DATA_REPORT 注入）✓ `75c768e`（CI 绿）；SNTP 拒收门 sntp_gate（参照=固件编译时间戳，host 6 例）；板测：断网基线 E2 PASS + **真实链路 E3 PASS**（ARKLINK：0x30→WiFi rssi≈-51→GOT_IP→MQTT→SNTP→TIME_SET 落 RTC backup_valid=1，全程 8.7s；E1 的 2026-11-19 异常定性=热点 NTP 环境问题未复现）+ **E4 PASS**（A2 下行 cmd 探针 + F5 status pub id=21705 + A5 broker 断线自愈零复位）；修复 F1-F5 全板证（F5=esp-mqtt publish 不自动 strlen 发空 retained，坑 39）；X7 代码审查 PASS（运行时证据归 S11） | ⏸ 待 S8/S11/VBAT → §2.2.R/§3 收口 |
 
-- 下一步顺序：见 §10（M2.3 收口：凭据→S4-S6 联调→VBAT 验证→commit/收口）
+- 下一步顺序：见 §10（M2.3 收口：S8 断 WiFi → S11 浸泡 → VBAT → §2.2.R/§3 收口翻转 Complete）
 - WSL `/tmp` 目前 100% 满（opencode 的 `oc_readonly.db` 占 4 GB，用户自行处理）→ 编译
   命令加 `TMPDIR=/home/eli_peng/tmp` 前缀即可绕过
 
@@ -271,8 +271,10 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
     managed_components 头文件为准）；`idf.py flash` 只烧 app 分区，bootloader/分区表变更需整镜像
 35. **ESP 捕获工具伪影三连**：① PowerShell SerialPort DTR/RTS 翻转复位法不可靠（ReadLine
     在 boot 中段静默停摆）；② 捕获文件可能只有 boot 段（窗口过早结束）——中途日志"消失"
-    先怀疑工具再怀疑固件（对照 serial_capture.sh 重抓）；③ **开 CH343 口本身就触发 POWERON
-    复位**——serial_capture.sh 开口即抓到完整 boot，无需手动 RST
+    先怀疑工具再怀疑固件（对照 serial_capture.sh 重抓）；③ 开 CH343 口**可能**触发 POWERON
+    复位（2026-12-11 修正口径：**不是必然**——ESP 已在运行时开口常不复位，捕获从运行段开始，
+    boot 专属日志抓不到；可靠触发 boot 段=用户拔插 USB，捕获期间 esptool 也进不去——COM
+    互斥，`Could not open COM22, port is busy`）
 36. **gitee.com SSH publickey 被拒**（key 已 offer 仍拒，GitHub 正常）——2026-12-11 用户裁定
     **搁置 gitee**（跑不了 CI，不再修 key、不再双仓 push），主仓=GitHub 单仓；诊断结论留档：
     本机唯一 offer 的 `id_ed25519`（SHA256:pY9Vtnf…）未登记在 gitee 账户，重启镜像时先补登
@@ -283,6 +285,15 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
 38. **TDD 测试向量先算后写**：M2.3 主机 TDD 自错 5 次（935964800≠2000-01-01、
     broker.emqx.io=14 字符、掩码须传精确长度、2026-12-01=1796083200、2028-02-29=1835438400）
     ——**凡时间戳/长度向量，先 `date -u`/`python3 -c` 核算再落测试**，错了就是红绿假信号
+39. **esp_mqtt_client_publish 不自动 strlen**：payload 长度传 0 发出的是**零字节消息**——
+    对 retained 主题（status "online"）等于按 MQTT 3.1.1 规范**删除 retained**，订阅端永远
+    收不到，症状酷似"没发"。F5 根因，修法 `(int)strlen("online")`；CONNECTED 日志加
+    `status pub id=%d`（msg_id>0=已入队）作板级判据
+40. **broker.emqx.io 的 retained 消息不送达**（paho 双探针独立证实：publish retained 成功
+    + 新订阅会话收不到，同会话先 pub 后 sub 也收不到，非 retained 正常）——公共 broker 的
+    retained 策略不可依赖，设备 retained 验证改用 pub id 日志或换 broker（test.mosquitto.org）
+41. **WSL python 收 Windows 路径必须 /mnt/c/ 前缀**（'C:/temp/...' 正斜杠会写歪到 CWD）；
+    且 `| head` 会让 SIGPIPE 杀掉后台写盘进程——后台脚本输出落盘后**不要接管道读**
 
 ## 9. 会话工作法（沿用既有节奏）
 
@@ -298,13 +309,16 @@ cmake -S host -B host/build -G Ninja && cmake --build host/build && ctest --test
 2. **等板窗口任务池（零 ESP32 依赖，按序）**：ADC(+DMA) → HardFault 诊断链+栈溢出钩子 → Flash 配置区 EEPROM 仿真 → RTC 基础 init
    —— **2026-11-23 条件触发**：板已到货，按原裁定**整个池顺延至 M2.5 后**；但池里"RTC 基础 init"建议**提前到 M2.3 之前**做，
    因为 `TIME_SET`(0x50) 没有 RTC 落地就只能存 RAM，取证不完整（此项待用户裁定）
-3. **M2.2–M2.5（当前主线 = M2.3，M2.2 已收官 2026-11-27）**：M2.2 UART 链路 + CommTask + ESP32 echo
+3. **M2.2–M2.5（当前主线 = M2.3 收口）**：M2.2 UART 链路 + CommTask + ESP32 echo
    —— ✅ 板级收官（§3 M2.2 行；报告 `docs/reports/m2-2-uart-link.md`；验收 #1-#6 ✅，#7 差 LED 目视一句）。
-   **M2.3 WiFi/MQTT 进行中**（工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`，§3 M2.3 行）：
-   §2.1.1-§2.1.4 代码全部完成、断网基线 E2 板测 PASS；**剩余收口三件**：① WiFi 凭据（我侧无记录，
-   等用户提供）→ console 敲 `wifi <ssid> <pass>` 完成 S4-S6 真实连接链 + 复跑升级 E1 物证；
-   ② VBAT 断电保持物理验证（用户拔插 USB 一次看 backup_valid，S3 跳过不阻塞）；
-   ③ commit（全部未提交等验收）+ gitee SSH 待查 + §2.2.R/§3 收口 → M2.4 BLE 配网 → M2.5 Node-RED 看板
+   **M2.3 WiFi/MQTT 收尾阶段**（工单 `docs/workorders/20261203_M2.3_WiFi_MQTT_Incomplete.md`，§3 M2.3 行）：
+   §2.1.1-§2.1.4 全部实现并 commit（`ccba082`/`c218970`/`4fa8d41`/`e8b0c62`/`141a028`/`75c768e`，
+   CI 绿）；E3 真实连接链 PASS（ARKLINK：0x30→GOT_IP→MQTT→SNTP→TIME_SET 落 RTC，全程 8.7s）；
+   E4 PASS（A2 下行 cmd 探针 + F5 status pub id=21705 + A5 broker 断线自愈）；修复 F1-F5 全板证。
+   **剩余收口件**：① S8 断 WiFi 自愈（需用户断 AP 配合）；② S11 浸泡 ≥4h（runbook 已入库
+   `docs/workorders/evidence/M2.3_WiFi_MQTT/S11_soak_runbook.md`）+ X1 漂移 + X7 NVS 计数；
+   ③ VBAT 断电保持物理验证（用户拔插 USB 看 backup_valid，S3）；④ §2.2.R/§3 收口 → 工单翻转 Complete
+   → M2.4 BLE 配网（骨架已建 `20261211_M2.4_BLE_Provision_NodeRED_Incomplete.md`）→ M2.5 Node-RED 看板
 4. **Modbus RTU（M2.5 后、v1 收官前）**：需提前购买 MAX485 + USB-RS485（约 $10）
 5. **v1 收官（W6 初）**：文档打磨/压测/验证报告/协议规格书/演示视频；MISRA cppcheck addon 已接线（M2.1 收尾：CI 新增一步只对 `stm32/middleware` 跑 `--addon=misra`，本地 0 findings；M1 legacy 目录有 44 条 `misra-config` 假报（FatFs 枚举识别不到），要在 v1 收官前补 addon 的 rule-text/config 才能扩到全仓）；CLI 可选
 6. **协议定案参数（冻结）**：SOF=0xA5 0x5A、CRC16=CCITT-False（check=0x29B1）、停等 500ms×3 重试、HEARTBEAT 5s/15s 离线、帧总长 8+N、TIME_SET 方向=ESP32→STM32（spec §7 已修正）；黄金向量 `A5 5A 00 00 00 02 A4 82`
