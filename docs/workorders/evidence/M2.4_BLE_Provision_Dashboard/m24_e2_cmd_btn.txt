@@ -1,0 +1,139 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0xa (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1534
+load:0x403c8700,len:0xda0
+load:0x403cb700,len:0x2f94
+entry 0x403c8908
+I (24) boot: ESP-IDF v6.0.3 2nd stage bootloader
+I (25) boot: compile time Nov 25 2026 15:05:37
+I (25) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (28) boot: efuse block revision: v1.4
+I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (39) boot.esp32s3: SPI Flash Size : 16MB
+I (43) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (50) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (76) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3c0b0020 size=22550h (140624) map
+I (112) esp_image: segment 1: paddr=00032578 vaddr=3fc9a200 size=0557ch ( 21884) load
+I (116) esp_image: segment 2: paddr=00037afc vaddr=40374000 size=0851ch ( 34076) load
+I (124) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=a8db8h (691640) map
+I (249) esp_image: segment 4: paddr=000e8de0 vaddr=4037c51c size=0dc40h ( 56384) load
+I (262) esp_image: segment 5: paddr=000f6a28 vaddr=50000000 size=00024h (    36) load
+I (271) boot: Loaded app from partition at offset 0x10000
+I (272) boot: Disabling RNG early entropy source...
+I (282) octal_psram: vendor id    : 0x0d (AP)
+I (282) octal_psram: dev id       : 0x02 (generation 3)
+I (282) octal_psram: density      : 0x03 (64 Mbit)
+I (284) octal_psram: good-die     : 0x01 (Pass)
+I (288) octal_psram: Latency      : 0x01 (Fixed)
+I (293) octal_psram: VCC          : 0x01 (3V)
+I (297) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (302) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (307) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (311) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (316) octal_psram: DriveStrength: 0x00 (1/1)
+I (320) MSPI Timing: Enter psram timing tuning
+I (325) esp_psram: Found 8MB PSRAM device
+I (328) esp_psram: Speed: 80MHz
+I (331) cpu_start: Multicore app
+I (760) esp_psram: SPI SRAM memory test OK
+I (769) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (769) cpu_start: Pro cpu start user code
+I (769) cpu_start: cpu freq: 160000000 Hz
+I (771) app_init: Application information:
+I (775) app_init: Project name:     indulogger_esp
+I (779) app_init: App version:      m1-skeleton-44-g9fcf5f7
+I (785) app_init: Compile time:     Dec 11 2026 15:08:03
+I (790) app_init: ELF file SHA256:  cbb043c37...
+I (794) app_init: ESP-IDF:          v6.0.3
+I (798) efuse_init: Min chip rev:     v0.0
+I (802) efuse_init: Max chip rev:     v0.99 
+I (806) efuse_init: Chip rev:         v0.2
+I (809) heap_init: Initializing. RAM available for dynamic allocation:
+I (816) heap_init: At 3FCA4780 len 00044F90 (275 KiB): RAM
+I (821) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (826) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (831) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (837) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (844) spi_flash: detected chip: mxic
+I (846) spi_flash: flash io: dio
+I (850) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (856) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (863) main_task: Started on CPU0
+I (883) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (883) main_task: Calling app_main()
+I (883) main: InduLogger ESP M2.2 boot (idf v6.0.3)
+I (893) main: chip: model=ESP32-S3 revision=2.0 cores=2
+I (893) main: flash: 16 MB
+I (903) main: psram: 8192 KB total
+I (903) comm: link task up: UART1 tx=13 rx=12 @115200
+I (933) wifimgr: stored cfg: ssid=ARKLINK broker=broker.emqx.io port=1883
+I (933) pp: pp rom version: e7ae62f
+I (933) net80211: net80211 rom version: e7ae62f
+I (943) wifi:wifi driver task: 3fceec5c, prio:23, stack:6656, core=0
+I (953) wifi:wifi firmware version: da143fa
+I (953) wifi:wifi certification version: v7.0
+I (953) wifi:config NVS flash: enabled
+I (953) wifi:config nano formatting: disabled
+I (953) wifi:Init data frame dynamic rx buffer num: 32
+I (963) wifi:Init static rx mgmt buffer num: 5
+I (963) wifi:Init management short buffer num: 32
+I (963) wifi:Init dynamic tx buffer num: 32
+I (973) wifi:Init static tx FG buffer num: 2
+I (973) wifi:Init static rx buffer size: 1600
+I (983) wifi:Init static rx buffer num: 10
+I (983) wifi:Init dynamic rx buffer num: 32
+I (993) wifi_init: rx ba win: 6
+I (993) wifi_init: accept mbox: 6
+I (993) wifi_init: tcpip mbox: 32
+I (993) wifi_init: udp mbox: 6
+I (1003) wifi_init: tcp mbox: 6
+I (1003) wifi_init: tcp tx win: 5760
+I (1003) wifi_init: tcp rx win: 5760
+I (1013) wifi_init: tcp mss: 1440
+I (1013) wifi_init: WiFi IRAM OP enabled
+I (1013) wifi_init: WiFi RX IRAM OP enabled
+W (1023) mqttmgr: row dropped (offline), total=1
+I (1023) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+I (1073) wifi:mode : sta (68:ee:8f:5a:ee:24)
+I (1073) wifi:enable tsf
+W (1073) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+I (1073) mqttmgr: mqtt_mgr up (topics indulogger/68EE8F5AEE24/data | indulogger/68EE8F5AEE24/status)
+I (1083) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+I (1093) wifi:state: init -> auth (0xb0)
+I (1113) wifi:state: auth -> assoc (0x0)
+I (1123) wifi:state: assoc -> run (0x10)
+I (1143) wifi:connected with ARKLINK, aid = 2, channel 6, BW20, bssid = d8:ec:5e:98:ba:fa
+I (1143) wifi:security: WPA2-PSK, phy: bgn, rssi: -47, cipher(pairwise:0x3, group:0x3), pmf:0
+I (1153) wifi:pm start, type: 1
+
+I (1153) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (1163) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (1173) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+I (1183) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (1193) wifi:<ba-add>idx:0 (ifx:0, d8:ec:5e:98:ba:fa), tid:6, ssn:2, winSize:64
+W (1523) mqttmgr: row dropped (offline), total=2
+I (1713) wifi:<ba-add>idx:1 (ifx:0, d8:ec:5e:98:ba:fa), tid:0, ssn:0, winSize:64
+I (2213) esp_netif_handlers: sta ip: 192.168.1.144, mask: 255.255.255.0, gw: 192.168.1.1
+I (2213) wifimgr: GOT_IP ssid=ARKLINK
+I (2273) mqttmgr: SNTP started (pool.ntp.org)
+I (2273) mqttmgr: broker connect -> broker.emqx.io:1883
+W (2523) mqttmgr: row dropped (offline), total=4
+I (2973) mqttmgr: broker CONNECTED, subscribed indulogger/68EE8F5AEE24/cmd, status pub id=40986
+I (4523) mqttmgr: TIME_SET sent: 1797239761
+I (4523) mqttmgr: SNTP synced
+I (10913) comm: tx=1 acked=1 retry=0 fault=0 rx=23 crc=0
+I (17853) mqttmgr: MQTT RX indulogger/68EE8F5AEE24/cmd: {"ping":"dashboard"}
+I (19913) mqttmgr: MQTT RX indulogger/68EE8F5AEE24/cmd: {"ping":"dashboard"}
+I (20913) comm: tx=2 acked=2 retry=0 fault=0 rx=46 crc=0
+I (30913) comm: tx=3 acked=3 retry=0 fault=0 rx=69 crc=0
+
